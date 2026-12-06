@@ -62,7 +62,8 @@ map.prepend(ren.domElement);
 const sc = new THREE.Scene(), BG = 0x070b15;
 sc.background = new THREE.Color(BG); sc.fog = new THREE.Fog(BG, 20, 50);
 const cam = new THREE.PerspectiveCamera(50, 1, .1, 200);
-const K = .95, OFF = .28, SPACING = 2.4;
+// a short date range (say one week) gets more room per day so stations don't crowd
+const K = clamp(24 / Math.max(TODAY, 1), .95, 3), OFF = .28, SPACING = 2.4;
 const Ad = d => d * K, Yl = v => (v - (LINES.length - 1) / 2) * SPACING;
 const grid = new THREE.GridHelper(240, 120, 0x1b2949, 0x0d1629);
 grid.rotation.x = Math.PI / 2; grid.position.set(0, 20, -1.4); sc.add(grid);
@@ -104,13 +105,13 @@ EV.forEach(e => {
     c.position.copy(ps[0]).add(ps[ps.length - 1]).multiplyScalar(.5); sc.add(c);
   }
   const at = ps.reduce((a, b) => b.x > a.x ? b : a).clone();
-  labels.push({ p: at, el: mkLabel(`<i>${esc(fmt(e.d))}</i>${esc(e.title)}`), e });
+  labels.push({ p: at, el: mkLabel(`<i>${esc(fmt(e.d))}</i>${esc(e.title)}`, 'st'), e });
 });
-for (let d = 0; d <= TODAY; d += 7) labels.push({ p: new THREE.Vector3(Yl(-1.3), Ad(d), 0), el: mkLabel(esc(fmt(d)), 'dt'), fixed: true });
+for (let d = 0, step = TODAY <= 21 ? 1 : 7; d <= TODAY; d += step) labels.push({ p: new THREE.Vector3(Yl(-1.3), Ad(d), 0), el: mkLabel(esc(fmt(d)), 'dt'), fixed: true });
 const x0 = Yl(-1.2), x1 = Yl(LINES.length + .2);
 const bar = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, .07, .07), new THREE.MeshBasicMaterial({ color: 0xf5c400 }));
-bar.position.set((x0 + x1) / 2, Ad(TODAY + 1.4), 0); sc.add(bar);
-labels.push({ p: new THREE.Vector3(x0, Ad(TODAY + 1.4), 0), el: mkLabel('Today · ' + esc(fmt(TODAY)), 'now'), fixed: true });
+bar.position.set((x0 + x1) / 2, Ad(TODAY) + 1.33, 0); sc.add(bar);
+labels.push({ p: new THREE.Vector3(x0, Ad(TODAY) + 1.33, 0), el: mkLabel('Today · ' + esc(fmt(TODAY)), 'now'), fixed: true });
 
 /* ---------- branch line ---------- */
 let br = null, bp = 0;
@@ -180,7 +181,7 @@ function openSpur(k) {
   br.on = k; card.classList.remove('open');
   const L = byId(br.l), srcs = s.sources || [];
   spurEl.style.setProperty('--c', L.color);
-  spurEl.innerHTML = `<div class="sh"><b>${esc(s.title)}</b><span>${esc(fmt(br.e.d))} · ${esc(s.time)} · ${srcs.length} source${srcs.length === 1 ? '' : 's'}</span><button type="button" class="x" aria-label="Close sources">×</button></div>` +
+  spurEl.innerHTML = `<div class="sh"><b>${esc(s.title)}</b><span>${esc(/^[A-Z][a-z]{2} \d/.test(s.time) ? s.time : fmt(br.e.d) + ' · ' + s.time)} · ${srcs.length} source${srcs.length === 1 ? '' : 's'}</span><button type="button" class="x" aria-label="Close sources">×</button></div>` +
     (srcs.length ? `<ol>${srcs.map(a => { const u = safeUrl(a.url); return `<li><a ${u ? `href="${esc(u)}" target="_blank" rel="noopener"` : 'href="#" data-none'}><span class="o">${esc(a.outlet)}<em>${esc(a.type || '')}</em></span><span class="h">${esc(a.title)}</span><span class="m">${esc(a.minutes ? a.minutes + ' min read' : '')}</span></a></li>`; }).join('')}</ol>` : '<p class="empty">No sources yet.</p>');
   spurEl.querySelector('.x').onclick = () => closeSpur();
   spurEl.querySelectorAll('[data-none]').forEach(a => a.onclick = ev => ev.preventDefault());
@@ -239,14 +240,14 @@ function place(el, pos, W, H) {
 }
 
 /* ---------- input ---------- */
-const reduceStart = reduce ? TODAY - 6 : TODAY - 24;
+const reduceStart = TODAY - (reduce ? 6 : 24) * .95 / K;
 let t = reduceStart, focusX = 0, cx = 0, cz = 17, mx = 0, W = 1, H = 1;
-cam.tgt = TODAY - 6;
+cam.tgt = TODAY - 6 * .95 / K;
 const setT = v => cam.tgt = clamp(v, -4, TODAY + 2);
 ren.domElement.addEventListener('wheel', ev => { ev.preventDefault(); setT(cam.tgt - ev.deltaY * .015); }, { passive: false });
 let drag = null, down = null;
 const ray = new THREE.Raycaster(), mv = new THREE.Vector2();
-const hit = ev => { const r = ren.domElement.getBoundingClientRect(); mv.set((ev.clientX - r.left) / r.width * 2 - 1, -(ev.clientY - r.top) / r.height * 2 + 1); ray.setFromCamera(mv, cam); return ray.intersectObjects(picks)[0]; };
+const hit = ev => { const r = ren.domElement.getBoundingClientRect(); mv.set((ev.clientX - r.left) / r.width * 2 - 1, -(ev.clientY - r.top) / r.height * 2 + 1); ray.setFromCamera(mv, cam); return ray.intersectObjects(picks, false)[0]; };
 ren.domElement.addEventListener('pointerdown', ev => { drag = [ev.clientY, cam.tgt]; down = [ev.clientX, ev.clientY]; ren.domElement.setPointerCapture(ev.pointerId); });
 ren.domElement.addEventListener('pointermove', ev => {
   mx = ev.offsetX / ren.domElement.clientWidth - .5;
@@ -277,6 +278,7 @@ function frame(now) {
   const span = br ? br.len + 5 : LINES.length * SPACING + 5;
   const need = span / (2 * Math.tan(THREE.MathUtils.degToRad(25)) * cam.aspect);
   cz += (clamp(need, 17, 44) - cz) * .07;
+  sc.fog.near = cz + 3; sc.fog.far = cz + 33; // keep the fog behind the map when pulled back on narrow screens
   const y = Ad(t), selL = br && br.l;
   cam.position.set(cx + mx * 1.6, y - 6.5, cz); cam.lookAt(cx, y + 1, 0);
   for (const f of fade) { const goal = !selL || f.id === selL ? f.base : f.base * .07; f.m.opacity += (goal - f.m.opacity) * .12; }
@@ -295,10 +297,16 @@ function frame(now) {
   }
   ren.render(sc, cam);
   drawSpur(W, H, dt);
+  // station labels wrap to the width of one lane so neighbours don't overlap
+  wv.set(Yl(0), y + 1, 0).project(cam); const lx = wv.x; wv.set(Yl(1), y + 1, 0).project(cam);
+  const lane = (wv.x - lx) / 2 * W; box.style.setProperty('--lw', Math.max(90, lane - 22) + 'px');
+  // on a narrow screen lanes are too close for titles: show them only for the selected line
+  const narrow = lane < 100;
   for (const L of labels) {
     if (!place(L.el, L.p, W, H)) continue;
     let op = L.fixed ? 1 : clamp((13 - Math.abs(L.p.y - (y + 1))) / 4, 0, 1);
     if (L.e && selL && (!L.e.lines.includes(selL) || L.e === br.e)) op = 0;
+    if (L.e && narrow && !selL) op = 0;
     L.el.style.opacity = op; L.el.style.visibility = op ? 'visible' : 'hidden';
   }
   requestAnimationFrame(frame);
