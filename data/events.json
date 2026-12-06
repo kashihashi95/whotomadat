@@ -1,0 +1,3665 @@
+{
+ "asOf": "2026-12-05",
+ "sample": true,
+ "lines": [
+  {
+   "id": "lunar",
+   "name": "Lunar lander mission",
+   "color": "#7a4ad8",
+   "status": "ongoing"
+  },
+  {
+   "id": "chip",
+   "name": "Chip export talks",
+   "color": "#1d6fd6",
+   "status": "ongoing"
+  },
+  {
+   "id": "harbor",
+   "name": "Harbor flood response",
+   "color": "#e0352b",
+   "status": "ongoing"
+  },
+  {
+   "id": "strike",
+   "name": "City transit strike",
+   "color": "#ef8400",
+   "status": "ended"
+  },
+  {
+   "id": "reef",
+   "name": "Reef restoration",
+   "color": "#11926a",
+   "status": "ongoing"
+  }
+ ],
+ "events": [
+  {
+   "id": "e001",
+   "date": "2026-10-22",
+   "lines": [
+    "lunar"
+   ],
+   "title": "Lander shipped to launch site",
+   "summary": "The lander leaves the factory by road convoy, two weeks ahead of plan.",
+   "branch": [
+    {
+     "time": "6:10 AM",
+     "title": "First reports",
+     "summary": "Early wire alerts and posts from people on the ground. Details still unconfirmed.",
+     "sources": [
+      {
+       "outlet": "Bayline Herald",
+       "type": "Local",
+       "title": "Breaking: Lander shipped to launch site",
+       "url": "#",
+       "minutes": 3
+      },
+      {
+       "outlet": "Metro Wire",
+       "type": "Wire",
+       "title": "What we know so far",
+       "url": "#",
+       "minutes": 4
+      }
+     ]
+    },
+    {
+     "time": "9:45 AM",
+     "title": "Officially confirmed",
+     "summary": "An official statement confirms the main facts.",
+     "sources": [
+      {
+       "outlet": "The Civic Ledger",
+       "type": "Politics",
+       "title": "Officials confirm: lander shipped to launch site",
+       "url": "#",
+       "minutes": 4
+      },
+      {
+       "outlet": "Northcoast Public Radio",
+       "type": "Radio",
+       "title": "Read the full statement",
+       "url": "#",
+       "minutes": 5
+      },
+      {
+       "outlet": "Signal Post",
+       "type": "National",
+       "title": "Lander shipped to launch site, officials say",
+       "url": "#",
+       "minutes": 6
+      }
+     ]
+    },
+    {
+     "time": "1:20 PM",
+     "title": "Reaction",
+     "summary": "Responses from people affected and from officials on all sides.",
+     "sources": [
+      {
+       "outlet": "Signal Post",
+       "type": "National",
+       "title": "People affected react",
+       "url": "#",
+       "minutes": 5
+      },
+      {
+       "outlet": "Open Data Desk",
+       "type": "Data",
+       "title": "Opinion: what this means for us",
+       "url": "#",
+       "minutes": 6
+      },
+      {
+       "outlet": "Harbor Times",
+       "type": "Local",
+       "title": "Experts weigh in",
+       "url": "#",
+       "minutes": 7
+      },
+      {
+       "outlet": "Bayline Herald",
+       "type": "Local",
+       "title": "How it played out online",
+       "url": "#",
+       "minutes": 8
+      }
+     ]
+    },
+    {
+     "time": "5:00 PM",
+     "title": "Explainer",
+     "summary": "Background on how the story got here and why this step matters.",
+     "sources": [
+      {
+       "outlet": "Harbor Times",
+       "type": "Local",
+       "title": "Explained: how we got here",
+       "url": "#",
+       "minutes": 6
+      },
+      {
+       "outlet": "Bayline Herald",
+       "type": "Local",
+       "title": "Timeline of the story so far",
+       "url": "#",
+       "minutes": 7
+      }
+     ]
+    },
+    {
+     "time": "Next day",
+     "title": "What happens next",
+     "summary": "Dates, votes or deadlines to watch on this story.",
+     "sources": [
+      {
+       "outlet": "Metro Wire",
+       "type": "Wire",
+       "title": "What happens next",
+       "url": "#",
+       "minutes": 7
+      },
+      {
+       "outlet": "The Civic Ledger",
+       "type": "Politics",
+       "title": "Dates to watch this month",
+       "url": "#",
+       "minutes": 8
+      },
+      {
+       "outlet": "Northcoast Public Radio",
+       "type": "Radio",
+       "title": "Analysis: three ways this could go",
+       "url": "#",
+       "minutes": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e002",
+   "date": "2026-10-30",
+   "lines": [
+    "lunar"
+   ],
+   "title": "Fuel test passes",
+   "summary": "A full-duration engine burn finishes clean on the second try.",
+   "branch": [
+    {
+     "time": "6:10 AM",
+     "title": "First reports",
+     "summary": "Early wire alerts and posts from people on the ground. Details still unconfirmed.",
+     "sources": [
+      {
+       "outlet": "Northcoast Public Radio",
+       "type": "Radio",
+       "title": "Breaking: Fuel test passes",
+       "url": "#",
+       "minutes": 4
+      },
+      {
+       "outlet": "Signal Post",
+       "type": "National",
+       "title": "What we know so far",
+       "url": "#",
+       "minutes": 5
+      },
+      {
+       "outlet": "Open Data Desk",
+       "type": "Data",
+       "title": "Live updates as it happens",
+       "url": "#",
+       "minutes": 6
+      }
+     ]
+    },
+    {
+     "time": "9:45 AM",
+     "title": "Officially confirmed",
+     "summary": "An official statement confirms the main facts.",
+     "sources": [
+      {
+       "outlet": "Open Data Desk",
+       "type": "Data",
+       "title": "Officials confirm: fuel test passes",
+       "url": "#",
+       "minutes": 5
+      },
+      {
+       "outlet": "Harbor Times",
+       "type": "Local",
+       "title": "Read the full statement",
+       "url": "#",
+       "minutes": 6
+      },
+      {
+       "outlet": "Bayline Herald",
+       "type": "Local",
+       "title": "Fuel test passes, officials say",
+       "url": "#",
+       "minutes": 7
+      },
+      {
+       "outlet": "Metro Wire",
+       "type": "Wire",
+       "title": "Spokesperson takes questions",
+       "url": "#",
+       "minutes": 8
+      }
+     ]
+    },
+    {
+     "time": "1:20 PM",
+     "title": "Reaction",
+     "summary": "Responses from people affected and from officials on all sides.",
+     "sources": [
+      {
+       "outlet": "Bayline Herald",
+       "type": "Local",
+       "title": "People affected react",
+       "url": "#",
+       "minutes": 6
+      },
+      {
+       "outlet": "Metro Wire",
+       "type": "Wire",
+       "title": "Opinion: what this means for us",
+       "url": "#",
+       "minutes": 7
+      }
+     ]
+    },
+    {
+     "time": "5:00 PM",
+     "title": "Explainer",
+     "summary": "Background on how the story got here and why this step matters.",
+     "sources": [
+      {
+       "outlet": "The Civic Ledger",
+       "type": "Politics",
+       "title": "Explained: how we got here",
+       "url": "#",
+       "minutes": 7
+      },
+      {
+       "outlet": "Northcoast Public Radio",
+       "type": "Radio",
+       "title": "Timeline of the story so far",
+       "url": "#",
+       "minutes": 8
+      },
+      {
+       "outlet": "Signal Post",
+       "type": "National",
+       "title": "Four charts that explain it",
+       "url": "#",
+       "minutes": 3
+      }
+     ]
+    },
+    {
+     "time": "Next day",
+     "title": "What happens next",
+     "summary": "Dates, votes or deadlines to watch on this story.",
+     "sources": [
+      {
+       "outlet": "Signal Post",
+       "type": "National",
+       "title": "What happens next",
+       "url": "#",
+       "minutes": 8
+      },
+      {
+       "outlet": "Open Data Desk",
+       "type": "Data",
+       "title": "Dates to watch this month",
+       "url": "#",
+       "minutes": 3
+      },
+      {
+       "outlet": "Harbor Times",
+       "type": "Local",
+       "title": "Analysis: three ways this could go",
+       "url": "#",
+       "minutes": 4
+      },
+      {
+       "outlet": "Bayline Herald",
+       "type": "Local",
+       "title": "Our reporters answer your questions",
+       "url": "#",
+       "minutes": 5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e003",
+   "date": "2026-11-08",
+   "lines": [
+    "lunar",
+    "chip"
+   ],
+   "title": "Launch delayed by export rules",
+   "summary": "New licence checks hold up a guidance chip, pushing the launch back.",
+   "branch": [
+    {
+     "time": "6:10 AM",
+     "title": "First reports",
+     "summary": "Early wire alerts and posts from people on the ground. Details still unconfirmed.",
+     "sources": [
+      {
+       "outlet": "Harbor Times",
+       "type": "Local",
+       "title": "Breaking: Launch delayed by export rules",
+       "url": "#",
+       "minutes": 5
+      },
+      {
+       "outlet": "Bayline Herald",
+       "type": "Local",
+       "title": "What we know so far",
+       "url": "#",
+       "minutes": 6
+      },
+      {
+       "outlet": "Metro Wire",
+       "type": "Wire",
+       "title": "Live updates as it happens",
+       "url": "#",
+       "minutes": 7
+      },
+      {
+       "outlet": "The Civic Ledger",
+       "type": "Politics",
+       "title": "Photos and video from the scene",
+       "url": "#",
+       "minutes": 8
+      }
+     ]
+    },
+    {
+     "time": "9:45 AM",
+     "title": "Officially confirmed",
+     "summary": "An official statement confirms the main facts.",
+     "sources": [
+      {
+       "outlet": "Metro Wire",
+       "type": "Wire",
+       "title": "Officials confirm: launch delayed by export rules",
+       "url": "#",
+       "minutes": 6
+      },
+      {
+       "outlet": "The Civic Ledger",
+       "type": "Politics",
+       "title": "Read the full statement",
+       "url": "#",
+       "minutes": 7
+      }
+     ]
+    },
+    {
+     "time": "1:20 PM",
+     "title": "Reaction",
+     "summary": "Responses from people affected and from officials on all sides.",
+     "sources": [
+      {
+       "outlet": "Northcoast Public Radio",
+       "type": "Radio",
+       "title": "People affected react",
+       "url": "#",
+       "minutes": 7
+      },
+      {
+       "outlet": "Signal Post",
+       "type": "National",
+       "title": "Opinion: what this means for us",
+       "url": "#",
+       "minutes": 8
+      },
+      {
+       "outlet": "Open Data Desk",
+       "type": "Data",
+       "title": "Experts weigh in",
+       "url": "#",
+       "minutes": 3
+      }
+     ]
+    },
+    {
+     "time": "5:00 PM",
+     "title": "Explainer",
+     "summary": "Background on how the story got here and why this step matters.",
+     "sources": [
+      {
+       "outlet": "Open Data Desk",
+       "type": "Data",
+       "title": "Explained: how we got here",
+       "url": "#",
+       "minutes": 8
+      },
+      {
+       "outlet": "Harbor Times",
+       "type": "Local",
+       "title": "Timeline of the story so far",
+       "url": "#",
+       "minutes": 3
+      },
+      {
+       "outlet": "Bayline Herald",
+       "type": "Local",
+       "title": "Four charts that explain it",
+       "url": "#",
+       "minutes": 4
+      },
+      {
+       "outlet": "Metro Wire",
+       "type": "Wire",
+       "title": "Who the key players are",
+       "url": "#",
+       "minutes": 5
+      }
+     ]
+    },
+    {
+     "time": "Next day",
+     "title": "What happens next",
+     "summary": "Dates, votes or deadlines to watch on this story.",
+     "sources": [
+      {
+       "outlet": "Bayline Herald",
+       "type": "Local",
+       "title": "What happens next",
+       "url": "#",
+       "minutes": 3
+      },
+      {
+       "outlet": "Metro Wire",
+       "type": "Wire",
+       "title": "Dates to watch this month",
+       "url": "#",
+       "minutes": 4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e004",
+   "date": "2026-11-20",
+   "lines": [
+    "lunar"
+   ],
+   "title": "New launch window set",
+   "summary": "Mission team picks a January window and a backup date.",
+   "branch": [
+    {
+     "time": "6:10 AM",
+     "title": "First reports",
+     "summary": "Early wire alerts and posts from people on the ground. Details still unconfirmed.",
+     "sources": [
+      {
+       "outlet": "The Civic Ledger",
+       "type": "Politics",
+       "title": "Breaking: New launch window set",
+       "url": "#",
+       "minutes": 6
+      },
+      {
+       "outlet": "Northcoast Public Radio",
+       "type": "Radio",
+       "title": "What we know so far",
+       "url": "#",
+       "minutes": 7
+      }
+     ]
+    },
+    {
+     "time": "9:45 AM",
+     "title": "Officially confirmed",
+     "summary": "An official statement confirms the main facts.",
+     "sources": [
+      {
+       "outlet": "Signal Post",
+       "type": "National",
+       "title": "Officials confirm: new launch window set",
+       "url": "#",
+       "minutes": 7
+      },
+      {
+       "outlet": "Open Data Desk",
+       "type": "Data",
+       "title": "Read the full statement",
+       "url": "#",
+       "minutes": 8
+      },
+      {
+       "outlet": "Harbor Times",
+       "type": "Local",
+       "title": "New launch window set, officials say",
+       "url": "#",
+       "minutes": 3
+      }
+     ]
+    },
+    {
+     "time": "1:20 PM",
+     "title": "Reaction",
+     "summary": "Responses from people affected and from officials on all sides.",
+     "sources": [
+      {
+       "outlet": "Harbor Times",
+       "type": "Local",
+       "title": "People affected react",
+       "url": "#",
+       "minutes": 8
+      },
+      {
+       "outlet": "Bayline Herald",
+       "type": "Local",
+       "title": "Opinion: what this means for us",
+       "url": "#",
+       "minutes": 3
+      },
+      {
+       "outlet": "Metro Wire",
+       "type": "Wire",
+       "title": "Experts weigh in",
+       "url": "#",
+       "minutes": 4
+      },
+      {
+       "outlet": "The Civic Ledger",
+       "type": "Politics",
+       "title": "How it played out online",
+       "url": "#",
+       "minutes": 5
+      }
+     ]
+    },
+    {
+     "time": "5:00 PM",
+     "title": "Explainer",
+     "summary": "Background on how the story got here and why this step matters.",
+     "sources": [
+      {
+       "outlet": "Metro Wire",
+       "type": "Wire",
+       "title": "Explained: how we got here",
+       "url": "#",
+       "minutes": 3
+      },
+      {
+       "outlet": "The Civic Ledger",
+       "type": "Politics",
+       "title": "Timeline of the story so far",
+       "url": "#",
+       "minutes": 4
+      }
+     ]
+    },
+    {
+     "time": "Next day",
+     "title": "What happens next",
+     "summary": "Dates, votes or deadlines to watch on this story.",
+     "sources": [
+      {
+       "outlet": "Northcoast Public Radio",
+       "type": "Radio",
+       "title": "What happens next",
+       "url": "#",
+       "minutes": 4
+      },
+      {
+       "outlet": "Signal Post",
+       "type": "National",
+       "title": "Dates to watch this month",
+       "url": "#",
+       "minutes": 5
+      },
+      {
+       "outlet": "Open Data Desk",
+       "type": "Data",
+       "title": "Analysis: three ways this could go",
+       "url": "#",
+       "minutes": 6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e005",
+   "date": "2026-12-02",
+   "lines": [
+    "lunar"
+   ],
+   "title": "Rover cameras calibrated",
+   "summary": "First test images from the rover cameras are released.",
+   "branch": [
+    {
+     "time": "6:10 AM",
+     "title": "First reports",
+     "summary": "Early wire alerts and posts from people on the ground. Details still unconfirmed.",
+     "sources": [
+      {
+       "outlet": "Open Data Desk",
+       "type": "Data",
+       "title": "Breaking: Rover cameras calibrated",
+       "url": "#",
+       "minutes": 7
+      },
+      {
+       "outlet": "Harbor Times",
+       "type": "Local",
+       "title": "What we know so far",
+       "url": "#",
+       "minutes": 8
+      },
+      {
+       "outlet": "Bayline Herald",
+       "type": "Local",
+       "title": "Live updates as it happens",
+       "url": "#",
+       "minutes": 3
+      }
+     ]
+    },
+    {
+     "time": "9:45 AM",
+     "title": "Officially confirmed",
+     "summary": "An official statement confirms the main facts.",
+     "sources": [
+      {
+       "outlet": "Bayline Herald",
+       "type": "Local",
+       "title": "Officials confirm: rover cameras calibrated",
+       "url": "#",
+       "minutes": 8
+      },
+      {
+       "outlet": "Metro Wire",
+       "type": "Wire",
+       "title": "Read the full statement",
+       "url": "#",
+       "minutes": 3
+      },
+      {
+       "outlet": "The Civic Ledger",
+       "type": "Politics",
+       "title": "Rover cameras calibrated, officials say",
+       "url": "#",
+       "minutes": 4
+      },
+      {
+       "outlet": "Northcoast Public Radio",
+       "type": "Radio",
+       "title": "Spokesperson takes questions",
+       "url": "#",
+       "minutes": 5
+      }
+     ]
+    },
+    {
+     "time": "1:20 PM",
+     "title": "Reaction",
+     "summary": "Responses from people affected and from officials on all sides.",
+     "sources": [
+      {
+       "outlet": "The Civic Ledger",
+       "type": "Politics",
+       "title": "People affected react",
+       "url": "#",
+       "minutes": 3
+      },
+      {
+       "outlet": "Northcoast Public Radio",
+       "type": "Radio",
+       "title": "Opinion: what this means for us",
+       "url": "#",
+       "minutes": 4
+      }
+     ]
+    },
+    {
+     "time": "5:00 PM",
+     "title": "Explainer",
+     "summary": "Background on how the story got here and why this step matters.",
+     "sources": [
+      {
+       "outlet": "Signal Post",
+       "type": "National",
+       "title": "Explained: how we got here",
+       "url": "#",
+       "minutes": 4
+      },
+      {
+       "outlet": "Open Data Desk",
+       "type": "Data",
+       "title": "Timeline of the story so far",
+       "url": "#",
+       "minutes": 5
+      },
+      {
+       "outlet": "Harbor Times",
+       "type": "Local",
+       "title": "Four charts that explain it",
+       "url": "#",
+       "minutes": 6
+      }
+     ]
+    },
+    {
+     "time": "Next day",
+     "title": "What happens next",
+     "summary": "Dates, votes or deadlines to watch on this story.",
+     "sources": [
+      {
+       "outlet": "Harbor Times",
+       "type": "Local",
+       "title": "What happens next",
+       "url": "#",
+       "minutes": 5
+      },
+      {
+       "outlet": "Bayline Herald",
+       "type": "Local",
+       "title": "Dates to watch this month",
+       "url": "#",
+       "minutes": 6
+      },
+      {
+       "outlet": "Metro Wire",
+       "type": "Wire",
+       "title": "Analysis: three ways this could go",
+       "url": "#",
+       "minutes": 7
+      },
+      {
+       "outlet": "The Civic Ledger",
+       "type": "Politics",
+       "title": "Our reporters answer your questions",
+       "url": "#",
+       "minutes": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e006",
+   "date": "2026-10-21",
+   "lines": [
+    "chip"
+   ],
+   "title": "First round of talks",
+   "summary": "Trade ministers meet for two days with no joint statement.",
+   "branch": [
+    {
+     "time": "6:10 AM",
+     "title": "First reports",
+     "summary": "Early wire alerts and posts from people on the ground. Details still unconfirmed.",
+     "sources": [
+      {
+       "outlet": "Metro Wire",
+       "type": "Wire",
+       "title": "Breaking: First round of talks",
+       "url": "#",
+       "minutes": 8
+      },
+      {
+       "outlet": "The Civic Ledger",
+       "type": "Politics",
+       "title": "What we know so far",
+       "url": "#",
+       "minutes": 3
+      },
+      {
+       "outlet": "Northcoast Public Radio",
+       "type": "Radio",
+       "title": "Live updates as it happens",
+       "url": "#",
+       "minutes": 4
+      },
+      {
+       "outlet": "Signal Post",
+       "type": "National",
+       "title": "Photos and video from the scene",
+       "url": "#",
+       "minutes": 5
+      }
+     ]
+    },
+    {
+     "time": "9:45 AM",
+     "title": "Officially confirmed",
+     "summary": "An official statement confirms the main facts.",
+     "sources": [
+      {
+       "outlet": "Northcoast Public Radio",
+       "type": "Radio",
+       "title": "Officials confirm: first round of talks",
+       "url": "#",
+       "minutes": 3
+      },
+      {
+       "outlet": "Signal Post",
+       "type": "National",
+       "title": "Read the full statement",
+       "url": "#",
+       "minutes": 4
+      }
+     ]
+    },
+    {
+     "time": "1:20 PM",
+     "title": "Reaction",
+     "summary": "Responses from people affected and from officials on all sides.",
+     "sources": [
+      {
+       "outlet": "Open Data Desk",
+       "type": "Data",
+       "title": "People affected react",
+       "url": "#",
+       "minutes": 4
+      },
+      {
+       "outlet": "Harbor Times",
+       "type": "Local",
+       "title": "Opinion: what this means for us",
+       "url": "#",
+       "minutes": 5
+      },
+      {
+       "outlet": "Bayline Herald",
+       "type": "Local",
+       "title": "Experts weigh in",
+       "url": "#",
+       "minutes": 6
+      }
+     ]
+    },
+    {
+     "time": "5:00 PM",
+     "title": "Explainer",
+     "summary": "Background on how the story got here and why this step matters.",
+     "sources": [
+      {
+       "outlet": "Bayline Herald",
+       "type": "Local",
+       "title": "Explained: how we got here",
+       "url": "#",
+       "minutes": 5
+      },
+      {
+       "outlet": "Metro Wire",
+       "type": "Wire",
+       "title": "Timeline of the story so far",
+       "url": "#",
+       "minutes": 6
+      },
+      {
+       "outlet": "The Civic Ledger",
+       "type": "Politics",
+       "title": "Four charts that explain it",
+       "url": "#",
+       "minutes": 7
+      },
+      {
+       "outlet": "Northcoast Public Radio",
+       "type": "Radio",
+       "title": "Who the key players are",
+       "url": "#",
+       "minutes": 8
+      }
+     ]
+    },
+    {
+     "time": "Next day",
+     "title": "What happens next",
+     "summary": "Dates, votes or deadlines to watch on this story.",
+     "sources": [
+      {
+       "outlet": "The Civic Ledger",
+       "type": "Politics",
+       "title": "What happens next",
+       "url": "#",
+       "minutes": 6
+      },
+      {
+       "outlet": "Northcoast Public Radio",
+       "type": "Radio",
+       "title": "Dates to watch this month",
+       "url": "#",
+       "minutes": 7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e007",
+   "date": "2026-10-28",
+   "lines": [
+    "chip"
+   ],
+   "title": "Draft tariff list leaks",
+   "summary": "A leaked list names 40 product codes that could face new tariffs.",
+   "branch": [
+    {
+     "time": "6:10 AM",
+     "title": "First reports",
+     "summary": "Early wire alerts and posts from people on the ground. Details still unconfirmed.",
+     "sources": [
+      {
+       "outlet": "Signal Post",
+       "type": "National",
+       "title": "Breaking: Draft tariff list leaks",
+       "url": "#",
+       "minutes": 3
+      },
+      {
+       "outlet": "Open Data Desk",
+       "type": "Data",
+       "title": "What we know so far",
+       "url": "#",
+       "minutes": 4
+      }
+     ]
+    },
+    {
+     "time": "9:45 AM",
+     "title": "Officially confirmed",
+     "summary": "An official statement confirms the main facts.",
+     "sources": [
+      {
+       "outlet": "Harbor Times",
+       "type": "Local",
+       "title": "Officials confirm: draft tariff list leaks",
+       "url": "#",
+       "minutes": 4
+      },
+      {
+       "outlet": "Bayline Herald",
+       "type": "Local",
+       "title": "Read the full statement",
+       "url": "#",
+       "minutes": 5
+      },
+      {
+       "outlet": "Metro Wire",
+       "type": "Wire",
+       "title": "Draft tariff list leaks, officials say",
+       "url": "#",
+       "minutes": 6
+      }
+     ]
+    },
+    {
+     "time": "1:20 PM",
+     "title": "Reaction",
+     "summary": "Responses from people affected and from officials on all sides.",
+     "sources": [
+      {
+       "outlet": "Metro Wire",
+       "type": "Wire",
+       "title": "People affected react",
+       "url": "#",
+       "minutes": 5
+      },
+      {
+       "outlet": "The Civic Ledger",
+       "type": "Politics",
+       "title": "Opinion: what this means for us",
+       "url": "#",
+       "minutes": 6
+      },
+      {
+       "outlet": "Northcoast Public Radio",
+       "type": "Radio",
+       "title": "Experts weigh in",
+       "url": "#",
+       "minutes": 7
+      },
+      {
+       "outlet": "Signal Post",
+       "type": "National",
+       "title": "How it played out online",
+       "url": "#",
+       "minutes": 8
+      }
+     ]
+    },
+    {
+     "time": "5:00 PM",
+     "title": "Explainer",
+     "summary": "Background on how the story got here and why this step matters.",
+     "sources": [
+      {
+       "outlet": "Northcoast Public Radio",
+       "type": "Radio",
+       "title": "Explained: how we got here",
+       "url": "#",
+       "minutes": 6
+      },
+      {
+       "outlet": "Signal Post",
+       "type": "National",
+       "title": "Timeline of the story so far",
+       "url": "#",
+       "minutes": 7
+      }
+     ]
+    },
+    {
+     "time": "Next day",
+     "title": "What happens next",
+     "summary": "Dates, votes or deadlines to watch on this story.",
+     "sources": [
+      {
+       "outlet": "Open Data Desk",
+       "type": "Data",
+       "title": "What happens next",
+       "url": "#",
+       "minutes": 7
+      },
+      {
+       "outlet": "Harbor Times",
+       "type": "Local",
+       "title": "Dates to watch this month",
+       "url": "#",
+       "minutes": 8
+      },
+      {
+       "outlet": "Bayline Herald",
+       "type": "Local",
+       "title": "Analysis: three ways this could go",
+       "url": "#",
+       "minutes": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e008",
+   "date": "2026-11-15",
+   "lines": [
+    "chip",
+    "harbor"
+   ],
+   "title": "Port closes to cargo",
+   "summary": "Flood damage shuts the container port, stranding chip shipments.",
+   "branch": [
+    {
+     "time": "6:10 AM",
+     "title": "First reports",
+     "summary": "Early wire alerts and posts from people on the ground. Details still unconfirmed.",
+     "sources": [
+      {
+       "outlet": "Bayline Herald",
+       "type": "Local",
+       "title": "Breaking: Port closes to cargo",
+       "url": "#",
+       "minutes": 4
+      },
+      {
+       "outlet": "Metro Wire",
+       "type": "Wire",
+       "title": "What we know so far",
+       "url": "#",
+       "minutes": 5
+      },
+      {
+       "outlet": "The Civic Ledger",
+       "type": "Politics",
+       "title": "Live updates as it happens",
+       "url": "#",
+       "minutes": 6
+      }
+     ]
+    },
+    {
+     "time": "9:45 AM",
+     "title": "Officially confirmed",
+     "summary": "An official statement confirms the main facts.",
+     "sources": [
+      {
+       "outlet": "The Civic Ledger",
+       "type": "Politics",
+       "title": "Officials confirm: port closes to cargo",
+       "url": "#",
+       "minutes": 5
+      },
+      {
+       "outlet": "Northcoast Public Radio",
+       "type": "Radio",
+       "title": "Read the full statement",
+       "url": "#",
+       "minutes": 6
+      },
+      {
+       "outlet": "Signal Post",
+       "type": "National",
+       "title": "Port closes to cargo, officials say",
+       "url": "#",
+       "minutes": 7
+      },
+      {
+       "outlet": "Open Data Desk",
+       "type": "Data",
+       "title": "Spokesperson takes questions",
+       "url": "#",
+       "minutes": 8
+      }
+     ]
+    },
+    {
+     "time": "1:20 PM",
+     "title": "Reaction",
+     "summary": "Responses from people affected and from officials on all sides.",
+     "sources": [
+      {
+       "outlet": "Signal Post",
+       "type": "National",
+       "title": "People affected react",
+       "url": "#",
+       "minutes": 6
+      },
+      {
+       "outlet": "Open Data Desk",
+       "type": "Data",
+       "title": "Opinion: what this means for us",
+       "url": "#",
+       "minutes": 7
+      }
+     ]
+    },
+    {
+     "time": "5:00 PM",
+     "title": "Explainer",
+     "summary": "Background on how the story got here and why this step matters.",
+     "sources": [
+      {
+       "outlet": "Harbor Times",
+       "type": "Local",
+       "title": "Explained: how we got here",
+       "url": "#",
+       "minutes": 7
+      },
+      {
+       "outlet": "Bayline Herald",
+       "type": "Local",
+       "title": "Timeline of the story so far",
+       "url": "#",
+       "minutes": 8
+      },
+      {
+       "outlet": "Metro Wire",
+       "type": "Wire",
+       "title": "Four charts that explain it",
+       "url": "#",
+       "minutes": 3
+      }
+     ]
+    },
+    {
+     "time": "Next day",
+     "title": "What happens next",
+     "summary": "Dates, votes or deadlines to watch on this story.",
+     "sources": [
+      {
+       "outlet": "Metro Wire",
+       "type": "Wire",
+       "title": "What happens next",
+       "url": "#",
+       "minutes": 8
+      },
+      {
+       "outlet": "The Civic Ledger",
+       "type": "Politics",
+       "title": "Dates to watch this month",
+       "url": "#",
+       "minutes": 3
+      },
+      {
+       "outlet": "Northcoast Public Radio",
+       "type": "Radio",
+       "title": "Analysis: three ways this could go",
+       "url": "#",
+       "minutes": 4
+      },
+      {
+       "outlet": "Signal Post",
+       "type": "National",
+       "title": "Our reporters answer your questions",
+       "url": "#",
+       "minutes": 5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e009",
+   "date": "2026-11-27",
+   "lines": [
+    "chip"
+   ],
+   "title": "Tentative deal reached",
+   "summary": "Negotiators agree a framework; details due in the new year.",
+   "branch": [
+    {
+     "time": "6:10 AM",
+     "title": "First reports",
+     "summary": "Early wire alerts and posts from people on the ground. Details still unconfirmed.",
+     "sources": [
+      {
+       "outlet": "Northcoast Public Radio",
+       "type": "Radio",
+       "title": "Breaking: Tentative deal reached",
+       "url": "#",
+       "minutes": 5
+      },
+      {
+       "outlet": "Signal Post",
+       "type": "National",
+       "title": "What we know so far",
+       "url": "#",
+       "minutes": 6
+      },
+      {
+       "outlet": "Open Data Desk",
+       "type": "Data",
+       "title": "Live updates as it happens",
+       "url": "#",
+       "minutes": 7
+      },
+      {
+       "outlet": "Harbor Times",
+       "type": "Local",
+       "title": "Photos and video from the scene",
+       "url": "#",
+       "minutes": 8
+      }
+     ]
+    },
+    {
+     "time": "9:45 AM",
+     "title": "Officially confirmed",
+     "summary": "An official statement confirms the main facts.",
+     "sources": [
+      {
+       "outlet": "Open Data Desk",
+       "type": "Data",
+       "title": "Officials confirm: tentative deal reached",
+       "url": "#",
+       "minutes": 6
+      },
+      {
+       "outlet": "Harbor Times",
+       "type": "Local",
+       "title": "Read the full statement",
+       "url": "#",
+       "minutes": 7
+      }
+     ]
+    },
+    {
+     "time": "1:20 PM",
+     "title": "Reaction",
+     "summary": "Responses from people affected and from officials on all sides.",
+     "sources": [
+      {
+       "outlet": "Bayline Herald",
+       "type": "Local",
+       "title": "People affected react",
+       "url": "#",
+       "minutes": 7
+      },
+      {
+       "outlet": "Metro Wire",
+       "type": "Wire",
+       "title": "Opinion: what this means for us",
+       "url": "#",
+       "minutes": 8
+      },
+      {
+       "outlet": "The Civic Ledger",
+       "type": "Politics",
+       "title": "Experts weigh in",
+       "url": "#",
+       "minutes": 3
+      }
+     ]
+    },
+    {
+     "time": "5:00 PM",
+     "title": "Explainer",
+     "summary": "Background on how the story got here and why this step matters.",
+     "sources": [
+      {
+       "outlet": "The Civic Ledger",
+       "type": "Politics",
+       "title": "Explained: how we got here",
+       "url": "#",
+       "minutes": 8
+      },
+      {
+       "outlet": "Northcoast Public Radio",
+       "type": "Radio",
+       "title": "Timeline of the story so far",
+       "url": "#",
+       "minutes": 3
+      },
+      {
+       "outlet": "Signal Post",
+       "type": "National",
+       "title": "Four charts that explain it",
+       "url": "#",
+       "minutes": 4
+      },
+      {
+       "outlet": "Open Data Desk",
+       "type": "Data",
+       "title": "Who the key players are",
+       "url": "#",
+       "minutes": 5
+      }
+     ]
+    },
+    {
+     "time": "Next day",
+     "title": "What happens next",
+     "summary": "Dates, votes or deadlines to watch on this story.",
+     "sources": [
+      {
+       "outlet": "Signal Post",
+       "type": "National",
+       "title": "What happens next",
+       "url": "#",
+       "minutes": 3
+      },
+      {
+       "outlet": "Open Data Desk",
+       "type": "Data",
+       "title": "Dates to watch this month",
+       "url": "#",
+       "minutes": 4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e010",
+   "date": "2026-10-25",
+   "lines": [
+    "harbor"
+   ],
+   "title": "Storm surge warning",
+   "summary": "Forecasters warn of a once-in-30-years surge along the bay.",
+   "branch": [
+    {
+     "time": "6:10 AM",
+     "title": "First reports",
+     "summary": "Early wire alerts and posts from people on the ground. Details still unconfirmed.",
+     "sources": [
+      {
+       "outlet": "Harbor Times",
+       "type": "Local",
+       "title": "Breaking: Storm surge warning",
+       "url": "#",
+       "minutes": 6
+      },
+      {
+       "outlet": "Bayline Herald",
+       "type": "Local",
+       "title": "What we know so far",
+       "url": "#",
+       "minutes": 7
+      }
+     ]
+    },
+    {
+     "time": "9:45 AM",
+     "title": "Officially confirmed",
+     "summary": "An official statement confirms the main facts.",
+     "sources": [
+      {
+       "outlet": "Metro Wire",
+       "type": "Wire",
+       "title": "Officials confirm: storm surge warning",
+       "url": "#",
+       "minutes": 7
+      },
+      {
+       "outlet": "The Civic Ledger",
+       "type": "Politics",
+       "title": "Read the full statement",
+       "url": "#",
+       "minutes": 8
+      },
+      {
+       "outlet": "Northcoast Public Radio",
+       "type": "Radio",
+       "title": "Storm surge warning, officials say",
+       "url": "#",
+       "minutes": 3
+      }
+     ]
+    },
+    {
+     "time": "1:20 PM",
+     "title": "Reaction",
+     "summary": "Responses from people affected and from officials on all sides.",
+     "sources": [
+      {
+       "outlet": "Northcoast Public Radio",
+       "type": "Radio",
+       "title": "People affected react",
+       "url": "#",
+       "minutes": 8
+      },
+      {
+       "outlet": "Signal Post",
+       "type": "National",
+       "title": "Opinion: what this means for us",
+       "url": "#",
+       "minutes": 3
+      },
+      {
+       "outlet": "Open Data Desk",
+       "type": "Data",
+       "title": "Experts weigh in",
+       "url": "#",
+       "minutes": 4
+      },
+      {
+       "outlet": "Harbor Times",
+       "type": "Local",
+       "title": "How it played out online",
+       "url": "#",
+       "minutes": 5
+      }
+     ]
+    },
+    {
+     "time": "5:00 PM",
+     "title": "Explainer",
+     "summary": "Background on how the story got here and why this step matters.",
+     "sources": [
+      {
+       "outlet": "Open Data Desk",
+       "type": "Data",
+       "title": "Explained: how we got here",
+       "url": "#",
+       "minutes": 3
+      },
+      {
+       "outlet": "Harbor Times",
+       "type": "Local",
+       "title": "Timeline of the story so far",
+       "url": "#",
+       "minutes": 4
+      }
+     ]
+    },
+    {
+     "time": "Next day",
+     "title": "What happens next",
+     "summary": "Dates, votes or deadlines to watch on this story.",
+     "sources": [
+      {
+       "outlet": "Bayline Herald",
+       "type": "Local",
+       "title": "What happens next",
+       "url": "#",
+       "minutes": 4
+      },
+      {
+       "outlet": "Metro Wire",
+       "type": "Wire",
+       "title": "Dates to watch this month",
+       "url": "#",
+       "minutes": 5
+      },
+      {
+       "outlet": "The Civic Ledger",
+       "type": "Politics",
+       "title": "Analysis: three ways this could go",
+       "url": "#",
+       "minutes": 6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e011",
+   "date": "2026-11-01",
+   "lines": [
+    "harbor"
+   ],
+   "title": "Seawall breach downtown",
+   "summary": "Water tops the old seawall; three districts flood overnight.",
+   "branch": [
+    {
+     "time": "6:10 AM",
+     "title": "First reports",
+     "summary": "Early wire alerts and posts from people on the ground. Details still unconfirmed.",
+     "sources": [
+      {
+       "outlet": "The Civic Ledger",
+       "type": "Politics",
+       "title": "Breaking: Seawall breach downtown",
+       "url": "#",
+       "minutes": 7
+      },
+      {
+       "outlet": "Northcoast Public Radio",
+       "type": "Radio",
+       "title": "What we know so far",
+       "url": "#",
+       "minutes": 8
+      },
+      {
+       "outlet": "Signal Post",
+       "type": "National",
+       "title": "Live updates as it happens",
+       "url": "#",
+       "minutes": 3
+      }
+     ]
+    },
+    {
+     "time": "9:45 AM",
+     "title": "Officially confirmed",
+     "summary": "An official statement confirms the main facts.",
+     "sources": [
+      {
+       "outlet": "Signal Post",
+       "type": "National",
+       "title": "Officials confirm: seawall breach downtown",
+       "url": "#",
+       "minutes": 8
+      },
+      {
+       "outlet": "Open Data Desk",
+       "type": "Data",
+       "title": "Read the full statement",
+       "url": "#",
+       "minutes": 3
+      },
+      {
+       "outlet": "Harbor Times",
+       "type": "Local",
+       "title": "Seawall breach downtown, officials say",
+       "url": "#",
+       "minutes": 4
+      },
+      {
+       "outlet": "Bayline Herald",
+       "type": "Local",
+       "title": "Spokesperson takes questions",
+       "url": "#",
+       "minutes": 5
+      }
+     ]
+    },
+    {
+     "time": "1:20 PM",
+     "title": "Reaction",
+     "summary": "Responses from people affected and from officials on all sides.",
+     "sources": [
+      {
+       "outlet": "Harbor Times",
+       "type": "Local",
+       "title": "People affected react",
+       "url": "#",
+       "minutes": 3
+      },
+      {
+       "outlet": "Bayline Herald",
+       "type": "Local",
+       "title": "Opinion: what this means for us",
+       "url": "#",
+       "minutes": 4
+      }
+     ]
+    },
+    {
+     "time": "5:00 PM",
+     "title": "Explainer",
+     "summary": "Background on how the story got here and why this step matters.",
+     "sources": [
+      {
+       "outlet": "Metro Wire",
+       "type": "Wire",
+       "title": "Explained: how we got here",
+       "url": "#",
+       "minutes": 4
+      },
+      {
+       "outlet": "The Civic Ledger",
+       "type": "Politics",
+       "title": "Timeline of the story so far",
+       "url": "#",
+       "minutes": 5
+      },
+      {
+       "outlet": "Northcoast Public Radio",
+       "type": "Radio",
+       "title": "Four charts that explain it",
+       "url": "#",
+       "minutes": 6
+      }
+     ]
+    },
+    {
+     "time": "Next day",
+     "title": "What happens next",
+     "summary": "Dates, votes or deadlines to watch on this story.",
+     "sources": [
+      {
+       "outlet": "Northcoast Public Radio",
+       "type": "Radio",
+       "title": "What happens next",
+       "url": "#",
+       "minutes": 5
+      },
+      {
+       "outlet": "Signal Post",
+       "type": "National",
+       "title": "Dates to watch this month",
+       "url": "#",
+       "minutes": 6
+      },
+      {
+       "outlet": "Open Data Desk",
+       "type": "Data",
+       "title": "Analysis: three ways this could go",
+       "url": "#",
+       "minutes": 7
+      },
+      {
+       "outlet": "Harbor Times",
+       "type": "Local",
+       "title": "Our reporters answer your questions",
+       "url": "#",
+       "minutes": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e012",
+   "date": "2026-11-09",
+   "lines": [
+    "harbor"
+   ],
+   "title": "Evacuations lifted",
+   "summary": "Residents return to most streets as pumps clear the water.",
+   "branch": [
+    {
+     "time": "6:10 AM",
+     "title": "First reports",
+     "summary": "Early wire alerts and posts from people on the ground. Details still unconfirmed.",
+     "sources": [
+      {
+       "outlet": "Open Data Desk",
+       "type": "Data",
+       "title": "Breaking: Evacuations lifted",
+       "url": "#",
+       "minutes": 8
+      },
+      {
+       "outlet": "Harbor Times",
+       "type": "Local",
+       "title": "What we know so far",
+       "url": "#",
+       "minutes": 3
+      },
+      {
+       "outlet": "Bayline Herald",
+       "type": "Local",
+       "title": "Live updates as it happens",
+       "url": "#",
+       "minutes": 4
+      },
+      {
+       "outlet": "Metro Wire",
+       "type": "Wire",
+       "title": "Photos and video from the scene",
+       "url": "#",
+       "minutes": 5
+      }
+     ]
+    },
+    {
+     "time": "9:45 AM",
+     "title": "Officially confirmed",
+     "summary": "An official statement confirms the main facts.",
+     "sources": [
+      {
+       "outlet": "Bayline Herald",
+       "type": "Local",
+       "title": "Officials confirm: evacuations lifted",
+       "url": "#",
+       "minutes": 3
+      },
+      {
+       "outlet": "Metro Wire",
+       "type": "Wire",
+       "title": "Read the full statement",
+       "url": "#",
+       "minutes": 4
+      }
+     ]
+    },
+    {
+     "time": "1:20 PM",
+     "title": "Reaction",
+     "summary": "Responses from people affected and from officials on all sides.",
+     "sources": [
+      {
+       "outlet": "The Civic Ledger",
+       "type": "Politics",
+       "title": "People affected react",
+       "url": "#",
+       "minutes": 4
+      },
+      {
+       "outlet": "Northcoast Public Radio",
+       "type": "Radio",
+       "title": "Opinion: what this means for us",
+       "url": "#",
+       "minutes": 5
+      },
+      {
+       "outlet": "Signal Post",
+       "type": "National",
+       "title": "Experts weigh in",
+       "url": "#",
+       "minutes": 6
+      }
+     ]
+    },
+    {
+     "time": "5:00 PM",
+     "title": "Explainer",
+     "summary": "Background on how the story got here and why this step matters.",
+     "sources": [
+      {
+       "outlet": "Signal Post",
+       "type": "National",
+       "title": "Explained: how we got here",
+       "url": "#",
+       "minutes": 5
+      },
+      {
+       "outlet": "Open Data Desk",
+       "type": "Data",
+       "title": "Timeline of the story so far",
+       "url": "#",
+       "minutes": 6
+      },
+      {
+       "outlet": "Harbor Times",
+       "type": "Local",
+       "title": "Four charts that explain it",
+       "url": "#",
+       "minutes": 7
+      },
+      {
+       "outlet": "Bayline Herald",
+       "type": "Local",
+       "title": "Who the key players are",
+       "url": "#",
+       "minutes": 8
+      }
+     ]
+    },
+    {
+     "time": "Next day",
+     "title": "What happens next",
+     "summary": "Dates, votes or deadlines to watch on this story.",
+     "sources": [
+      {
+       "outlet": "Harbor Times",
+       "type": "Local",
+       "title": "What happens next",
+       "url": "#",
+       "minutes": 6
+      },
+      {
+       "outlet": "Bayline Herald",
+       "type": "Local",
+       "title": "Dates to watch this month",
+       "url": "#",
+       "minutes": 7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e013",
+   "date": "2026-11-22",
+   "lines": [
+    "harbor",
+    "strike"
+   ],
+   "title": "Strike pauses for relief work",
+   "summary": "Drivers return for a week to run free shuttles for flood victims.",
+   "branch": [
+    {
+     "time": "6:10 AM",
+     "title": "First reports",
+     "summary": "Early wire alerts and posts from people on the ground. Details still unconfirmed.",
+     "sources": [
+      {
+       "outlet": "Metro Wire",
+       "type": "Wire",
+       "title": "Breaking: Strike pauses for relief work",
+       "url": "#",
+       "minutes": 3
+      },
+      {
+       "outlet": "The Civic Ledger",
+       "type": "Politics",
+       "title": "What we know so far",
+       "url": "#",
+       "minutes": 4
+      }
+     ]
+    },
+    {
+     "time": "9:45 AM",
+     "title": "Officially confirmed",
+     "summary": "An official statement confirms the main facts.",
+     "sources": [
+      {
+       "outlet": "Northcoast Public Radio",
+       "type": "Radio",
+       "title": "Officials confirm: strike pauses for relief work",
+       "url": "#",
+       "minutes": 4
+      },
+      {
+       "outlet": "Signal Post",
+       "type": "National",
+       "title": "Read the full statement",
+       "url": "#",
+       "minutes": 5
+      },
+      {
+       "outlet": "Open Data Desk",
+       "type": "Data",
+       "title": "Strike pauses for relief work, officials say",
+       "url": "#",
+       "minutes": 6
+      }
+     ]
+    },
+    {
+     "time": "1:20 PM",
+     "title": "Reaction",
+     "summary": "Responses from people affected and from officials on all sides.",
+     "sources": [
+      {
+       "outlet": "Open Data Desk",
+       "type": "Data",
+       "title": "People affected react",
+       "url": "#",
+       "minutes": 5
+      },
+      {
+       "outlet": "Harbor Times",
+       "type": "Local",
+       "title": "Opinion: what this means for us",
+       "url": "#",
+       "minutes": 6
+      },
+      {
+       "outlet": "Bayline Herald",
+       "type": "Local",
+       "title": "Experts weigh in",
+       "url": "#",
+       "minutes": 7
+      },
+      {
+       "outlet": "Metro Wire",
+       "type": "Wire",
+       "title": "How it played out online",
+       "url": "#",
+       "minutes": 8
+      }
+     ]
+    },
+    {
+     "time": "5:00 PM",
+     "title": "Explainer",
+     "summary": "Background on how the story got here and why this step matters.",
+     "sources": [
+      {
+       "outlet": "Bayline Herald",
+       "type": "Local",
+       "title": "Explained: how we got here",
+       "url": "#",
+       "minutes": 6
+      },
+      {
+       "outlet": "Metro Wire",
+       "type": "Wire",
+       "title": "Timeline of the story so far",
+       "url": "#",
+       "minutes": 7
+      }
+     ]
+    },
+    {
+     "time": "Next day",
+     "title": "What happens next",
+     "summary": "Dates, votes or deadlines to watch on this story.",
+     "sources": [
+      {
+       "outlet": "The Civic Ledger",
+       "type": "Politics",
+       "title": "What happens next",
+       "url": "#",
+       "minutes": 7
+      },
+      {
+       "outlet": "Northcoast Public Radio",
+       "type": "Radio",
+       "title": "Dates to watch this month",
+       "url": "#",
+       "minutes": 8
+      },
+      {
+       "outlet": "Signal Post",
+       "type": "National",
+       "title": "Analysis: three ways this could go",
+       "url": "#",
+       "minutes": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e014",
+   "date": "2026-12-03",
+   "lines": [
+    "harbor"
+   ],
+   "title": "Rebuild fund approved",
+   "summary": "Council passes a multi-year fund to rebuild the seawall.",
+   "branch": [
+    {
+     "time": "6:10 AM",
+     "title": "First reports",
+     "summary": "Early wire alerts and posts from people on the ground. Details still unconfirmed.",
+     "sources": [
+      {
+       "outlet": "Signal Post",
+       "type": "National",
+       "title": "Breaking: Rebuild fund approved",
+       "url": "#",
+       "minutes": 4
+      },
+      {
+       "outlet": "Open Data Desk",
+       "type": "Data",
+       "title": "What we know so far",
+       "url": "#",
+       "minutes": 5
+      },
+      {
+       "outlet": "Harbor Times",
+       "type": "Local",
+       "title": "Live updates as it happens",
+       "url": "#",
+       "minutes": 6
+      }
+     ]
+    },
+    {
+     "time": "9:45 AM",
+     "title": "Officially confirmed",
+     "summary": "An official statement confirms the main facts.",
+     "sources": [
+      {
+       "outlet": "Harbor Times",
+       "type": "Local",
+       "title": "Officials confirm: rebuild fund approved",
+       "url": "#",
+       "minutes": 5
+      },
+      {
+       "outlet": "Bayline Herald",
+       "type": "Local",
+       "title": "Read the full statement",
+       "url": "#",
+       "minutes": 6
+      },
+      {
+       "outlet": "Metro Wire",
+       "type": "Wire",
+       "title": "Rebuild fund approved, officials say",
+       "url": "#",
+       "minutes": 7
+      },
+      {
+       "outlet": "The Civic Ledger",
+       "type": "Politics",
+       "title": "Spokesperson takes questions",
+       "url": "#",
+       "minutes": 8
+      }
+     ]
+    },
+    {
+     "time": "1:20 PM",
+     "title": "Reaction",
+     "summary": "Responses from people affected and from officials on all sides.",
+     "sources": [
+      {
+       "outlet": "Metro Wire",
+       "type": "Wire",
+       "title": "People affected react",
+       "url": "#",
+       "minutes": 6
+      },
+      {
+       "outlet": "The Civic Ledger",
+       "type": "Politics",
+       "title": "Opinion: what this means for us",
+       "url": "#",
+       "minutes": 7
+      }
+     ]
+    },
+    {
+     "time": "5:00 PM",
+     "title": "Explainer",
+     "summary": "Background on how the story got here and why this step matters.",
+     "sources": [
+      {
+       "outlet": "Northcoast Public Radio",
+       "type": "Radio",
+       "title": "Explained: how we got here",
+       "url": "#",
+       "minutes": 7
+      },
+      {
+       "outlet": "Signal Post",
+       "type": "National",
+       "title": "Timeline of the story so far",
+       "url": "#",
+       "minutes": 8
+      },
+      {
+       "outlet": "Open Data Desk",
+       "type": "Data",
+       "title": "Four charts that explain it",
+       "url": "#",
+       "minutes": 3
+      }
+     ]
+    },
+    {
+     "time": "Next day",
+     "title": "What happens next",
+     "summary": "Dates, votes or deadlines to watch on this story.",
+     "sources": [
+      {
+       "outlet": "Open Data Desk",
+       "type": "Data",
+       "title": "What happens next",
+       "url": "#",
+       "minutes": 8
+      },
+      {
+       "outlet": "Harbor Times",
+       "type": "Local",
+       "title": "Dates to watch this month",
+       "url": "#",
+       "minutes": 3
+      },
+      {
+       "outlet": "Bayline Herald",
+       "type": "Local",
+       "title": "Analysis: three ways this could go",
+       "url": "#",
+       "minutes": 4
+      },
+      {
+       "outlet": "Metro Wire",
+       "type": "Wire",
+       "title": "Our reporters answer your questions",
+       "url": "#",
+       "minutes": 5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e015",
+   "date": "2026-10-23",
+   "lines": [
+    "strike"
+   ],
+   "title": "Drivers vote to strike",
+   "summary": "Bus and tram drivers back action over pay and shift length.",
+   "branch": [
+    {
+     "time": "6:10 AM",
+     "title": "First reports",
+     "summary": "Early wire alerts and posts from people on the ground. Details still unconfirmed.",
+     "sources": [
+      {
+       "outlet": "Bayline Herald",
+       "type": "Local",
+       "title": "Breaking: Drivers vote to strike",
+       "url": "#",
+       "minutes": 5
+      },
+      {
+       "outlet": "Metro Wire",
+       "type": "Wire",
+       "title": "What we know so far",
+       "url": "#",
+       "minutes": 6
+      },
+      {
+       "outlet": "The Civic Ledger",
+       "type": "Politics",
+       "title": "Live updates as it happens",
+       "url": "#",
+       "minutes": 7
+      },
+      {
+       "outlet": "Northcoast Public Radio",
+       "type": "Radio",
+       "title": "Photos and video from the scene",
+       "url": "#",
+       "minutes": 8
+      }
+     ]
+    },
+    {
+     "time": "9:45 AM",
+     "title": "Officially confirmed",
+     "summary": "An official statement confirms the main facts.",
+     "sources": [
+      {
+       "outlet": "The Civic Ledger",
+       "type": "Politics",
+       "title": "Officials confirm: drivers vote to strike",
+       "url": "#",
+       "minutes": 6
+      },
+      {
+       "outlet": "Northcoast Public Radio",
+       "type": "Radio",
+       "title": "Read the full statement",
+       "url": "#",
+       "minutes": 7
+      }
+     ]
+    },
+    {
+     "time": "1:20 PM",
+     "title": "Reaction",
+     "summary": "Responses from people affected and from officials on all sides.",
+     "sources": [
+      {
+       "outlet": "Signal Post",
+       "type": "National",
+       "title": "People affected react",
+       "url": "#",
+       "minutes": 7
+      },
+      {
+       "outlet": "Open Data Desk",
+       "type": "Data",
+       "title": "Opinion: what this means for us",
+       "url": "#",
+       "minutes": 8
+      },
+      {
+       "outlet": "Harbor Times",
+       "type": "Local",
+       "title": "Experts weigh in",
+       "url": "#",
+       "minutes": 3
+      }
+     ]
+    },
+    {
+     "time": "5:00 PM",
+     "title": "Explainer",
+     "summary": "Background on how the story got here and why this step matters.",
+     "sources": [
+      {
+       "outlet": "Harbor Times",
+       "type": "Local",
+       "title": "Explained: how we got here",
+       "url": "#",
+       "minutes": 8
+      },
+      {
+       "outlet": "Bayline Herald",
+       "type": "Local",
+       "title": "Timeline of the story so far",
+       "url": "#",
+       "minutes": 3
+      },
+      {
+       "outlet": "Metro Wire",
+       "type": "Wire",
+       "title": "Four charts that explain it",
+       "url": "#",
+       "minutes": 4
+      },
+      {
+       "outlet": "The Civic Ledger",
+       "type": "Politics",
+       "title": "Who the key players are",
+       "url": "#",
+       "minutes": 5
+      }
+     ]
+    },
+    {
+     "time": "Next day",
+     "title": "What happens next",
+     "summary": "Dates, votes or deadlines to watch on this story.",
+     "sources": [
+      {
+       "outlet": "Metro Wire",
+       "type": "Wire",
+       "title": "What happens next",
+       "url": "#",
+       "minutes": 3
+      },
+      {
+       "outlet": "The Civic Ledger",
+       "type": "Politics",
+       "title": "Dates to watch this month",
+       "url": "#",
+       "minutes": 4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e016",
+   "date": "2026-10-29",
+   "lines": [
+    "strike"
+   ],
+   "title": "Night service halted",
+   "summary": "All routes after 10 pm stop for the first time in a decade.",
+   "branch": [
+    {
+     "time": "6:10 AM",
+     "title": "First reports",
+     "summary": "Early wire alerts and posts from people on the ground. Details still unconfirmed.",
+     "sources": [
+      {
+       "outlet": "Northcoast Public Radio",
+       "type": "Radio",
+       "title": "Breaking: Night service halted",
+       "url": "#",
+       "minutes": 6
+      },
+      {
+       "outlet": "Signal Post",
+       "type": "National",
+       "title": "What we know so far",
+       "url": "#",
+       "minutes": 7
+      }
+     ]
+    },
+    {
+     "time": "9:45 AM",
+     "title": "Officially confirmed",
+     "summary": "An official statement confirms the main facts.",
+     "sources": [
+      {
+       "outlet": "Open Data Desk",
+       "type": "Data",
+       "title": "Officials confirm: night service halted",
+       "url": "#",
+       "minutes": 7
+      },
+      {
+       "outlet": "Harbor Times",
+       "type": "Local",
+       "title": "Read the full statement",
+       "url": "#",
+       "minutes": 8
+      },
+      {
+       "outlet": "Bayline Herald",
+       "type": "Local",
+       "title": "Night service halted, officials say",
+       "url": "#",
+       "minutes": 3
+      }
+     ]
+    },
+    {
+     "time": "1:20 PM",
+     "title": "Reaction",
+     "summary": "Responses from people affected and from officials on all sides.",
+     "sources": [
+      {
+       "outlet": "Bayline Herald",
+       "type": "Local",
+       "title": "People affected react",
+       "url": "#",
+       "minutes": 8
+      },
+      {
+       "outlet": "Metro Wire",
+       "type": "Wire",
+       "title": "Opinion: what this means for us",
+       "url": "#",
+       "minutes": 3
+      },
+      {
+       "outlet": "The Civic Ledger",
+       "type": "Politics",
+       "title": "Experts weigh in",
+       "url": "#",
+       "minutes": 4
+      },
+      {
+       "outlet": "Northcoast Public Radio",
+       "type": "Radio",
+       "title": "How it played out online",
+       "url": "#",
+       "minutes": 5
+      }
+     ]
+    },
+    {
+     "time": "5:00 PM",
+     "title": "Explainer",
+     "summary": "Background on how the story got here and why this step matters.",
+     "sources": [
+      {
+       "outlet": "The Civic Ledger",
+       "type": "Politics",
+       "title": "Explained: how we got here",
+       "url": "#",
+       "minutes": 3
+      },
+      {
+       "outlet": "Northcoast Public Radio",
+       "type": "Radio",
+       "title": "Timeline of the story so far",
+       "url": "#",
+       "minutes": 4
+      }
+     ]
+    },
+    {
+     "time": "Next day",
+     "title": "What happens next",
+     "summary": "Dates, votes or deadlines to watch on this story.",
+     "sources": [
+      {
+       "outlet": "Signal Post",
+       "type": "National",
+       "title": "What happens next",
+       "url": "#",
+       "minutes": 4
+      },
+      {
+       "outlet": "Open Data Desk",
+       "type": "Data",
+       "title": "Dates to watch this month",
+       "url": "#",
+       "minutes": 5
+      },
+      {
+       "outlet": "Harbor Times",
+       "type": "Local",
+       "title": "Analysis: three ways this could go",
+       "url": "#",
+       "minutes": 6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e017",
+   "date": "2026-11-06",
+   "lines": [
+    "strike"
+   ],
+   "title": "Talks collapse",
+   "summary": "Mediators walk out after an all-night session.",
+   "branch": [
+    {
+     "time": "6:10 AM",
+     "title": "First reports",
+     "summary": "Early wire alerts and posts from people on the ground. Details still unconfirmed.",
+     "sources": [
+      {
+       "outlet": "Harbor Times",
+       "type": "Local",
+       "title": "Breaking: Talks collapse",
+       "url": "#",
+       "minutes": 7
+      },
+      {
+       "outlet": "Bayline Herald",
+       "type": "Local",
+       "title": "What we know so far",
+       "url": "#",
+       "minutes": 8
+      },
+      {
+       "outlet": "Metro Wire",
+       "type": "Wire",
+       "title": "Live updates as it happens",
+       "url": "#",
+       "minutes": 3
+      }
+     ]
+    },
+    {
+     "time": "9:45 AM",
+     "title": "Officially confirmed",
+     "summary": "An official statement confirms the main facts.",
+     "sources": [
+      {
+       "outlet": "Metro Wire",
+       "type": "Wire",
+       "title": "Officials confirm: talks collapse",
+       "url": "#",
+       "minutes": 8
+      },
+      {
+       "outlet": "The Civic Ledger",
+       "type": "Politics",
+       "title": "Read the full statement",
+       "url": "#",
+       "minutes": 3
+      },
+      {
+       "outlet": "Northcoast Public Radio",
+       "type": "Radio",
+       "title": "Talks collapse, officials say",
+       "url": "#",
+       "minutes": 4
+      },
+      {
+       "outlet": "Signal Post",
+       "type": "National",
+       "title": "Spokesperson takes questions",
+       "url": "#",
+       "minutes": 5
+      }
+     ]
+    },
+    {
+     "time": "1:20 PM",
+     "title": "Reaction",
+     "summary": "Responses from people affected and from officials on all sides.",
+     "sources": [
+      {
+       "outlet": "Northcoast Public Radio",
+       "type": "Radio",
+       "title": "People affected react",
+       "url": "#",
+       "minutes": 3
+      },
+      {
+       "outlet": "Signal Post",
+       "type": "National",
+       "title": "Opinion: what this means for us",
+       "url": "#",
+       "minutes": 4
+      }
+     ]
+    },
+    {
+     "time": "5:00 PM",
+     "title": "Explainer",
+     "summary": "Background on how the story got here and why this step matters.",
+     "sources": [
+      {
+       "outlet": "Open Data Desk",
+       "type": "Data",
+       "title": "Explained: how we got here",
+       "url": "#",
+       "minutes": 4
+      },
+      {
+       "outlet": "Harbor Times",
+       "type": "Local",
+       "title": "Timeline of the story so far",
+       "url": "#",
+       "minutes": 5
+      },
+      {
+       "outlet": "Bayline Herald",
+       "type": "Local",
+       "title": "Four charts that explain it",
+       "url": "#",
+       "minutes": 6
+      }
+     ]
+    },
+    {
+     "time": "Next day",
+     "title": "What happens next",
+     "summary": "Dates, votes or deadlines to watch on this story.",
+     "sources": [
+      {
+       "outlet": "Bayline Herald",
+       "type": "Local",
+       "title": "What happens next",
+       "url": "#",
+       "minutes": 5
+      },
+      {
+       "outlet": "Metro Wire",
+       "type": "Wire",
+       "title": "Dates to watch this month",
+       "url": "#",
+       "minutes": 6
+      },
+      {
+       "outlet": "The Civic Ledger",
+       "type": "Politics",
+       "title": "Analysis: three ways this could go",
+       "url": "#",
+       "minutes": 7
+      },
+      {
+       "outlet": "Northcoast Public Radio",
+       "type": "Radio",
+       "title": "Our reporters answer your questions",
+       "url": "#",
+       "minutes": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e018",
+   "date": "2026-11-29",
+   "lines": [
+    "strike"
+   ],
+   "title": "Fare freeze offered",
+   "summary": "The city adds a fare freeze to its pay offer.",
+   "branch": [
+    {
+     "time": "6:10 AM",
+     "title": "First reports",
+     "summary": "Early wire alerts and posts from people on the ground. Details still unconfirmed.",
+     "sources": [
+      {
+       "outlet": "The Civic Ledger",
+       "type": "Politics",
+       "title": "Breaking: Fare freeze offered",
+       "url": "#",
+       "minutes": 8
+      },
+      {
+       "outlet": "Northcoast Public Radio",
+       "type": "Radio",
+       "title": "What we know so far",
+       "url": "#",
+       "minutes": 3
+      },
+      {
+       "outlet": "Signal Post",
+       "type": "National",
+       "title": "Live updates as it happens",
+       "url": "#",
+       "minutes": 4
+      },
+      {
+       "outlet": "Open Data Desk",
+       "type": "Data",
+       "title": "Photos and video from the scene",
+       "url": "#",
+       "minutes": 5
+      }
+     ]
+    },
+    {
+     "time": "9:45 AM",
+     "title": "Officially confirmed",
+     "summary": "An official statement confirms the main facts.",
+     "sources": [
+      {
+       "outlet": "Signal Post",
+       "type": "National",
+       "title": "Officials confirm: fare freeze offered",
+       "url": "#",
+       "minutes": 3
+      },
+      {
+       "outlet": "Open Data Desk",
+       "type": "Data",
+       "title": "Read the full statement",
+       "url": "#",
+       "minutes": 4
+      }
+     ]
+    },
+    {
+     "time": "1:20 PM",
+     "title": "Reaction",
+     "summary": "Responses from people affected and from officials on all sides.",
+     "sources": [
+      {
+       "outlet": "Harbor Times",
+       "type": "Local",
+       "title": "People affected react",
+       "url": "#",
+       "minutes": 4
+      },
+      {
+       "outlet": "Bayline Herald",
+       "type": "Local",
+       "title": "Opinion: what this means for us",
+       "url": "#",
+       "minutes": 5
+      },
+      {
+       "outlet": "Metro Wire",
+       "type": "Wire",
+       "title": "Experts weigh in",
+       "url": "#",
+       "minutes": 6
+      }
+     ]
+    },
+    {
+     "time": "5:00 PM",
+     "title": "Explainer",
+     "summary": "Background on how the story got here and why this step matters.",
+     "sources": [
+      {
+       "outlet": "Metro Wire",
+       "type": "Wire",
+       "title": "Explained: how we got here",
+       "url": "#",
+       "minutes": 5
+      },
+      {
+       "outlet": "The Civic Ledger",
+       "type": "Politics",
+       "title": "Timeline of the story so far",
+       "url": "#",
+       "minutes": 6
+      },
+      {
+       "outlet": "Northcoast Public Radio",
+       "type": "Radio",
+       "title": "Four charts that explain it",
+       "url": "#",
+       "minutes": 7
+      },
+      {
+       "outlet": "Signal Post",
+       "type": "National",
+       "title": "Who the key players are",
+       "url": "#",
+       "minutes": 8
+      }
+     ]
+    },
+    {
+     "time": "Next day",
+     "title": "What happens next",
+     "summary": "Dates, votes or deadlines to watch on this story.",
+     "sources": [
+      {
+       "outlet": "Northcoast Public Radio",
+       "type": "Radio",
+       "title": "What happens next",
+       "url": "#",
+       "minutes": 6
+      },
+      {
+       "outlet": "Signal Post",
+       "type": "National",
+       "title": "Dates to watch this month",
+       "url": "#",
+       "minutes": 7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e019",
+   "date": "2026-12-05",
+   "lines": [
+    "strike"
+   ],
+   "title": "Service resumes",
+   "summary": "Members accept the deal; full service returns Monday.",
+   "branch": [
+    {
+     "time": "6:10 AM",
+     "title": "First reports",
+     "summary": "Early wire alerts and posts from people on the ground. Details still unconfirmed.",
+     "sources": [
+      {
+       "outlet": "Open Data Desk",
+       "type": "Data",
+       "title": "Breaking: Service resumes",
+       "url": "#",
+       "minutes": 3
+      },
+      {
+       "outlet": "Harbor Times",
+       "type": "Local",
+       "title": "What we know so far",
+       "url": "#",
+       "minutes": 4
+      }
+     ]
+    },
+    {
+     "time": "9:45 AM",
+     "title": "Officially confirmed",
+     "summary": "An official statement confirms the main facts.",
+     "sources": [
+      {
+       "outlet": "Bayline Herald",
+       "type": "Local",
+       "title": "Officials confirm: service resumes",
+       "url": "#",
+       "minutes": 4
+      },
+      {
+       "outlet": "Metro Wire",
+       "type": "Wire",
+       "title": "Read the full statement",
+       "url": "#",
+       "minutes": 5
+      },
+      {
+       "outlet": "The Civic Ledger",
+       "type": "Politics",
+       "title": "Service resumes, officials say",
+       "url": "#",
+       "minutes": 6
+      }
+     ]
+    },
+    {
+     "time": "1:20 PM",
+     "title": "Reaction",
+     "summary": "Responses from people affected and from officials on all sides.",
+     "sources": [
+      {
+       "outlet": "The Civic Ledger",
+       "type": "Politics",
+       "title": "People affected react",
+       "url": "#",
+       "minutes": 5
+      },
+      {
+       "outlet": "Northcoast Public Radio",
+       "type": "Radio",
+       "title": "Opinion: what this means for us",
+       "url": "#",
+       "minutes": 6
+      },
+      {
+       "outlet": "Signal Post",
+       "type": "National",
+       "title": "Experts weigh in",
+       "url": "#",
+       "minutes": 7
+      },
+      {
+       "outlet": "Open Data Desk",
+       "type": "Data",
+       "title": "How it played out online",
+       "url": "#",
+       "minutes": 8
+      }
+     ]
+    },
+    {
+     "time": "5:00 PM",
+     "title": "Explainer",
+     "summary": "Background on how the story got here and why this step matters.",
+     "sources": [
+      {
+       "outlet": "Signal Post",
+       "type": "National",
+       "title": "Explained: how we got here",
+       "url": "#",
+       "minutes": 6
+      },
+      {
+       "outlet": "Open Data Desk",
+       "type": "Data",
+       "title": "Timeline of the story so far",
+       "url": "#",
+       "minutes": 7
+      }
+     ]
+    },
+    {
+     "time": "Next day",
+     "title": "What happens next",
+     "summary": "Dates, votes or deadlines to watch on this story.",
+     "sources": [
+      {
+       "outlet": "Harbor Times",
+       "type": "Local",
+       "title": "What happens next",
+       "url": "#",
+       "minutes": 7
+      },
+      {
+       "outlet": "Bayline Herald",
+       "type": "Local",
+       "title": "Dates to watch this month",
+       "url": "#",
+       "minutes": 8
+      },
+      {
+       "outlet": "Metro Wire",
+       "type": "Wire",
+       "title": "Analysis: three ways this could go",
+       "url": "#",
+       "minutes": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e020",
+   "date": "2026-10-24",
+   "lines": [
+    "reef"
+   ],
+   "title": "Coral nursery planted",
+   "summary": "Divers plant 2,000 coral fragments on underwater frames.",
+   "branch": [
+    {
+     "time": "6:10 AM",
+     "title": "First reports",
+     "summary": "Early wire alerts and posts from people on the ground. Details still unconfirmed.",
+     "sources": [
+      {
+       "outlet": "Metro Wire",
+       "type": "Wire",
+       "title": "Breaking: Coral nursery planted",
+       "url": "#",
+       "minutes": 4
+      },
+      {
+       "outlet": "The Civic Ledger",
+       "type": "Politics",
+       "title": "What we know so far",
+       "url": "#",
+       "minutes": 5
+      },
+      {
+       "outlet": "Northcoast Public Radio",
+       "type": "Radio",
+       "title": "Live updates as it happens",
+       "url": "#",
+       "minutes": 6
+      }
+     ]
+    },
+    {
+     "time": "9:45 AM",
+     "title": "Officially confirmed",
+     "summary": "An official statement confirms the main facts.",
+     "sources": [
+      {
+       "outlet": "Northcoast Public Radio",
+       "type": "Radio",
+       "title": "Officials confirm: coral nursery planted",
+       "url": "#",
+       "minutes": 5
+      },
+      {
+       "outlet": "Signal Post",
+       "type": "National",
+       "title": "Read the full statement",
+       "url": "#",
+       "minutes": 6
+      },
+      {
+       "outlet": "Open Data Desk",
+       "type": "Data",
+       "title": "Coral nursery planted, officials say",
+       "url": "#",
+       "minutes": 7
+      },
+      {
+       "outlet": "Harbor Times",
+       "type": "Local",
+       "title": "Spokesperson takes questions",
+       "url": "#",
+       "minutes": 8
+      }
+     ]
+    },
+    {
+     "time": "1:20 PM",
+     "title": "Reaction",
+     "summary": "Responses from people affected and from officials on all sides.",
+     "sources": [
+      {
+       "outlet": "Open Data Desk",
+       "type": "Data",
+       "title": "People affected react",
+       "url": "#",
+       "minutes": 6
+      },
+      {
+       "outlet": "Harbor Times",
+       "type": "Local",
+       "title": "Opinion: what this means for us",
+       "url": "#",
+       "minutes": 7
+      }
+     ]
+    },
+    {
+     "time": "5:00 PM",
+     "title": "Explainer",
+     "summary": "Background on how the story got here and why this step matters.",
+     "sources": [
+      {
+       "outlet": "Bayline Herald",
+       "type": "Local",
+       "title": "Explained: how we got here",
+       "url": "#",
+       "minutes": 7
+      },
+      {
+       "outlet": "Metro Wire",
+       "type": "Wire",
+       "title": "Timeline of the story so far",
+       "url": "#",
+       "minutes": 8
+      },
+      {
+       "outlet": "The Civic Ledger",
+       "type": "Politics",
+       "title": "Four charts that explain it",
+       "url": "#",
+       "minutes": 3
+      }
+     ]
+    },
+    {
+     "time": "Next day",
+     "title": "What happens next",
+     "summary": "Dates, votes or deadlines to watch on this story.",
+     "sources": [
+      {
+       "outlet": "The Civic Ledger",
+       "type": "Politics",
+       "title": "What happens next",
+       "url": "#",
+       "minutes": 8
+      },
+      {
+       "outlet": "Northcoast Public Radio",
+       "type": "Radio",
+       "title": "Dates to watch this month",
+       "url": "#",
+       "minutes": 3
+      },
+      {
+       "outlet": "Signal Post",
+       "type": "National",
+       "title": "Analysis: three ways this could go",
+       "url": "#",
+       "minutes": 4
+      },
+      {
+       "outlet": "Open Data Desk",
+       "type": "Data",
+       "title": "Our reporters answer your questions",
+       "url": "#",
+       "minutes": 5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e021",
+   "date": "2026-11-04",
+   "lines": [
+    "reef"
+   ],
+   "title": "Heat spike warning",
+   "summary": "Water temperatures run 2 degrees above normal for a week.",
+   "branch": [
+    {
+     "time": "6:10 AM",
+     "title": "First reports",
+     "summary": "Early wire alerts and posts from people on the ground. Details still unconfirmed.",
+     "sources": [
+      {
+       "outlet": "Signal Post",
+       "type": "National",
+       "title": "Breaking: Heat spike warning",
+       "url": "#",
+       "minutes": 5
+      },
+      {
+       "outlet": "Open Data Desk",
+       "type": "Data",
+       "title": "What we know so far",
+       "url": "#",
+       "minutes": 6
+      },
+      {
+       "outlet": "Harbor Times",
+       "type": "Local",
+       "title": "Live updates as it happens",
+       "url": "#",
+       "minutes": 7
+      },
+      {
+       "outlet": "Bayline Herald",
+       "type": "Local",
+       "title": "Photos and video from the scene",
+       "url": "#",
+       "minutes": 8
+      }
+     ]
+    },
+    {
+     "time": "9:45 AM",
+     "title": "Officially confirmed",
+     "summary": "An official statement confirms the main facts.",
+     "sources": [
+      {
+       "outlet": "Harbor Times",
+       "type": "Local",
+       "title": "Officials confirm: heat spike warning",
+       "url": "#",
+       "minutes": 6
+      },
+      {
+       "outlet": "Bayline Herald",
+       "type": "Local",
+       "title": "Read the full statement",
+       "url": "#",
+       "minutes": 7
+      }
+     ]
+    },
+    {
+     "time": "1:20 PM",
+     "title": "Reaction",
+     "summary": "Responses from people affected and from officials on all sides.",
+     "sources": [
+      {
+       "outlet": "Metro Wire",
+       "type": "Wire",
+       "title": "People affected react",
+       "url": "#",
+       "minutes": 7
+      },
+      {
+       "outlet": "The Civic Ledger",
+       "type": "Politics",
+       "title": "Opinion: what this means for us",
+       "url": "#",
+       "minutes": 8
+      },
+      {
+       "outlet": "Northcoast Public Radio",
+       "type": "Radio",
+       "title": "Experts weigh in",
+       "url": "#",
+       "minutes": 3
+      }
+     ]
+    },
+    {
+     "time": "5:00 PM",
+     "title": "Explainer",
+     "summary": "Background on how the story got here and why this step matters.",
+     "sources": [
+      {
+       "outlet": "Northcoast Public Radio",
+       "type": "Radio",
+       "title": "Explained: how we got here",
+       "url": "#",
+       "minutes": 8
+      },
+      {
+       "outlet": "Signal Post",
+       "type": "National",
+       "title": "Timeline of the story so far",
+       "url": "#",
+       "minutes": 3
+      },
+      {
+       "outlet": "Open Data Desk",
+       "type": "Data",
+       "title": "Four charts that explain it",
+       "url": "#",
+       "minutes": 4
+      },
+      {
+       "outlet": "Harbor Times",
+       "type": "Local",
+       "title": "Who the key players are",
+       "url": "#",
+       "minutes": 5
+      }
+     ]
+    },
+    {
+     "time": "Next day",
+     "title": "What happens next",
+     "summary": "Dates, votes or deadlines to watch on this story.",
+     "sources": [
+      {
+       "outlet": "Open Data Desk",
+       "type": "Data",
+       "title": "What happens next",
+       "url": "#",
+       "minutes": 3
+      },
+      {
+       "outlet": "Harbor Times",
+       "type": "Local",
+       "title": "Dates to watch this month",
+       "url": "#",
+       "minutes": 4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e022",
+   "date": "2026-11-13",
+   "lines": [
+    "reef"
+   ],
+   "title": "Volunteer dive weekend",
+   "summary": "Over 300 volunteers clean frames and log survival rates.",
+   "branch": [
+    {
+     "time": "6:10 AM",
+     "title": "First reports",
+     "summary": "Early wire alerts and posts from people on the ground. Details still unconfirmed.",
+     "sources": [
+      {
+       "outlet": "Bayline Herald",
+       "type": "Local",
+       "title": "Breaking: Volunteer dive weekend",
+       "url": "#",
+       "minutes": 6
+      },
+      {
+       "outlet": "Metro Wire",
+       "type": "Wire",
+       "title": "What we know so far",
+       "url": "#",
+       "minutes": 7
+      }
+     ]
+    },
+    {
+     "time": "9:45 AM",
+     "title": "Officially confirmed",
+     "summary": "An official statement confirms the main facts.",
+     "sources": [
+      {
+       "outlet": "The Civic Ledger",
+       "type": "Politics",
+       "title": "Officials confirm: volunteer dive weekend",
+       "url": "#",
+       "minutes": 7
+      },
+      {
+       "outlet": "Northcoast Public Radio",
+       "type": "Radio",
+       "title": "Read the full statement",
+       "url": "#",
+       "minutes": 8
+      },
+      {
+       "outlet": "Signal Post",
+       "type": "National",
+       "title": "Volunteer dive weekend, officials say",
+       "url": "#",
+       "minutes": 3
+      }
+     ]
+    },
+    {
+     "time": "1:20 PM",
+     "title": "Reaction",
+     "summary": "Responses from people affected and from officials on all sides.",
+     "sources": [
+      {
+       "outlet": "Signal Post",
+       "type": "National",
+       "title": "People affected react",
+       "url": "#",
+       "minutes": 8
+      },
+      {
+       "outlet": "Open Data Desk",
+       "type": "Data",
+       "title": "Opinion: what this means for us",
+       "url": "#",
+       "minutes": 3
+      },
+      {
+       "outlet": "Harbor Times",
+       "type": "Local",
+       "title": "Experts weigh in",
+       "url": "#",
+       "minutes": 4
+      },
+      {
+       "outlet": "Bayline Herald",
+       "type": "Local",
+       "title": "How it played out online",
+       "url": "#",
+       "minutes": 5
+      }
+     ]
+    },
+    {
+     "time": "5:00 PM",
+     "title": "Explainer",
+     "summary": "Background on how the story got here and why this step matters.",
+     "sources": [
+      {
+       "outlet": "Harbor Times",
+       "type": "Local",
+       "title": "Explained: how we got here",
+       "url": "#",
+       "minutes": 3
+      },
+      {
+       "outlet": "Bayline Herald",
+       "type": "Local",
+       "title": "Timeline of the story so far",
+       "url": "#",
+       "minutes": 4
+      }
+     ]
+    },
+    {
+     "time": "Next day",
+     "title": "What happens next",
+     "summary": "Dates, votes or deadlines to watch on this story.",
+     "sources": [
+      {
+       "outlet": "Metro Wire",
+       "type": "Wire",
+       "title": "What happens next",
+       "url": "#",
+       "minutes": 4
+      },
+      {
+       "outlet": "The Civic Ledger",
+       "type": "Politics",
+       "title": "Dates to watch this month",
+       "url": "#",
+       "minutes": 5
+      },
+      {
+       "outlet": "Northcoast Public Radio",
+       "type": "Radio",
+       "title": "Analysis: three ways this could go",
+       "url": "#",
+       "minutes": 6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e023",
+   "date": "2026-11-24",
+   "lines": [
+    "reef"
+   ],
+   "title": "First regrowth counted",
+   "summary": "Survey finds most fragments survived the heat spike.",
+   "branch": [
+    {
+     "time": "6:10 AM",
+     "title": "First reports",
+     "summary": "Early wire alerts and posts from people on the ground. Details still unconfirmed.",
+     "sources": [
+      {
+       "outlet": "Northcoast Public Radio",
+       "type": "Radio",
+       "title": "Breaking: First regrowth counted",
+       "url": "#",
+       "minutes": 7
+      },
+      {
+       "outlet": "Signal Post",
+       "type": "National",
+       "title": "What we know so far",
+       "url": "#",
+       "minutes": 8
+      },
+      {
+       "outlet": "Open Data Desk",
+       "type": "Data",
+       "title": "Live updates as it happens",
+       "url": "#",
+       "minutes": 3
+      }
+     ]
+    },
+    {
+     "time": "9:45 AM",
+     "title": "Officially confirmed",
+     "summary": "An official statement confirms the main facts.",
+     "sources": [
+      {
+       "outlet": "Open Data Desk",
+       "type": "Data",
+       "title": "Officials confirm: first regrowth counted",
+       "url": "#",
+       "minutes": 8
+      },
+      {
+       "outlet": "Harbor Times",
+       "type": "Local",
+       "title": "Read the full statement",
+       "url": "#",
+       "minutes": 3
+      },
+      {
+       "outlet": "Bayline Herald",
+       "type": "Local",
+       "title": "First regrowth counted, officials say",
+       "url": "#",
+       "minutes": 4
+      },
+      {
+       "outlet": "Metro Wire",
+       "type": "Wire",
+       "title": "Spokesperson takes questions",
+       "url": "#",
+       "minutes": 5
+      }
+     ]
+    },
+    {
+     "time": "1:20 PM",
+     "title": "Reaction",
+     "summary": "Responses from people affected and from officials on all sides.",
+     "sources": [
+      {
+       "outlet": "Bayline Herald",
+       "type": "Local",
+       "title": "People affected react",
+       "url": "#",
+       "minutes": 3
+      },
+      {
+       "outlet": "Metro Wire",
+       "type": "Wire",
+       "title": "Opinion: what this means for us",
+       "url": "#",
+       "minutes": 4
+      }
+     ]
+    },
+    {
+     "time": "5:00 PM",
+     "title": "Explainer",
+     "summary": "Background on how the story got here and why this step matters.",
+     "sources": [
+      {
+       "outlet": "The Civic Ledger",
+       "type": "Politics",
+       "title": "Explained: how we got here",
+       "url": "#",
+       "minutes": 4
+      },
+      {
+       "outlet": "Northcoast Public Radio",
+       "type": "Radio",
+       "title": "Timeline of the story so far",
+       "url": "#",
+       "minutes": 5
+      },
+      {
+       "outlet": "Signal Post",
+       "type": "National",
+       "title": "Four charts that explain it",
+       "url": "#",
+       "minutes": 6
+      }
+     ]
+    },
+    {
+     "time": "Next day",
+     "title": "What happens next",
+     "summary": "Dates, votes or deadlines to watch on this story.",
+     "sources": [
+      {
+       "outlet": "Signal Post",
+       "type": "National",
+       "title": "What happens next",
+       "url": "#",
+       "minutes": 5
+      },
+      {
+       "outlet": "Open Data Desk",
+       "type": "Data",
+       "title": "Dates to watch this month",
+       "url": "#",
+       "minutes": 6
+      },
+      {
+       "outlet": "Harbor Times",
+       "type": "Local",
+       "title": "Analysis: three ways this could go",
+       "url": "#",
+       "minutes": 7
+      },
+      {
+       "outlet": "Bayline Herald",
+       "type": "Local",
+       "title": "Our reporters answer your questions",
+       "url": "#",
+       "minutes": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e024",
+   "date": "2026-12-04",
+   "lines": [
+    "reef"
+   ],
+   "title": "Funding renewed",
+   "summary": "The project wins three more years of funding.",
+   "branch": [
+    {
+     "time": "6:10 AM",
+     "title": "First reports",
+     "summary": "Early wire alerts and posts from people on the ground. Details still unconfirmed.",
+     "sources": [
+      {
+       "outlet": "Harbor Times",
+       "type": "Local",
+       "title": "Breaking: Funding renewed",
+       "url": "#",
+       "minutes": 8
+      },
+      {
+       "outlet": "Bayline Herald",
+       "type": "Local",
+       "title": "What we know so far",
+       "url": "#",
+       "minutes": 3
+      },
+      {
+       "outlet": "Metro Wire",
+       "type": "Wire",
+       "title": "Live updates as it happens",
+       "url": "#",
+       "minutes": 4
+      },
+      {
+       "outlet": "The Civic Ledger",
+       "type": "Politics",
+       "title": "Photos and video from the scene",
+       "url": "#",
+       "minutes": 5
+      }
+     ]
+    },
+    {
+     "time": "9:45 AM",
+     "title": "Officially confirmed",
+     "summary": "An official statement confirms the main facts.",
+     "sources": [
+      {
+       "outlet": "Metro Wire",
+       "type": "Wire",
+       "title": "Officials confirm: funding renewed",
+       "url": "#",
+       "minutes": 3
+      },
+      {
+       "outlet": "The Civic Ledger",
+       "type": "Politics",
+       "title": "Read the full statement",
+       "url": "#",
+       "minutes": 4
+      }
+     ]
+    },
+    {
+     "time": "1:20 PM",
+     "title": "Reaction",
+     "summary": "Responses from people affected and from officials on all sides.",
+     "sources": [
+      {
+       "outlet": "Northcoast Public Radio",
+       "type": "Radio",
+       "title": "People affected react",
+       "url": "#",
+       "minutes": 4
+      },
+      {
+       "outlet": "Signal Post",
+       "type": "National",
+       "title": "Opinion: what this means for us",
+       "url": "#",
+       "minutes": 5
+      },
+      {
+       "outlet": "Open Data Desk",
+       "type": "Data",
+       "title": "Experts weigh in",
+       "url": "#",
+       "minutes": 6
+      }
+     ]
+    },
+    {
+     "time": "5:00 PM",
+     "title": "Explainer",
+     "summary": "Background on how the story got here and why this step matters.",
+     "sources": [
+      {
+       "outlet": "Open Data Desk",
+       "type": "Data",
+       "title": "Explained: how we got here",
+       "url": "#",
+       "minutes": 5
+      },
+      {
+       "outlet": "Harbor Times",
+       "type": "Local",
+       "title": "Timeline of the story so far",
+       "url": "#",
+       "minutes": 6
+      },
+      {
+       "outlet": "Bayline Herald",
+       "type": "Local",
+       "title": "Four charts that explain it",
+       "url": "#",
+       "minutes": 7
+      },
+      {
+       "outlet": "Metro Wire",
+       "type": "Wire",
+       "title": "Who the key players are",
+       "url": "#",
+       "minutes": 8
+      }
+     ]
+    },
+    {
+     "time": "Next day",
+     "title": "What happens next",
+     "summary": "Dates, votes or deadlines to watch on this story.",
+     "sources": [
+      {
+       "outlet": "Bayline Herald",
+       "type": "Local",
+       "title": "What happens next",
+       "url": "#",
+       "minutes": 6
+      },
+      {
+       "outlet": "Metro Wire",
+       "type": "Wire",
+       "title": "Dates to watch this month",
+       "url": "#",
+       "minutes": 7
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
