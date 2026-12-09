@@ -1,0 +1,2129 @@
+{
+ "id": "high-inflation",
+ "title": "High inflation",
+ "place": "United States",
+ "question": "Why have prices risen so fast since 2021?",
+ "summary": "US consumer prices rose 9.1% in the year to June 2022, the fastest in 40 years. Inflation cooled to about 2.4% by early 2026, then climbed back to 3.7% in September 2026 as an oil shock landed on top of new tariffs. Each station is one reason; tap it to break it down.",
+ "color": "#e0352b",
+ "asOf": "2026-12-09",
+ "status": "ongoing",
+ "sources": [
+  {
+   "outlet": "U.S. Bureau of Labor Statistics",
+   "title": "Consumer Price Index",
+   "url": "https://www.bls.gov/cpi/"
+  },
+  {
+   "outlet": "FRED, St. Louis Fed",
+   "title": "Consumer Price Index for All Urban Consumers",
+   "url": "https://fred.stlouisfed.org/series/CPIAUCSL"
+  },
+  {
+   "outlet": "Brookings / PIIE",
+   "title": "What caused the U.S. pandemic-era inflation? (Bernanke & Blanchard)",
+   "url": "https://www.brookings.edu/articles/what-caused-the-u-s-pandemic-era-inflation/",
+   "date": "2023-05-23"
+  }
+ ],
+ "children": [
+  {
+   "id": "pandemic-breaks-supply-chains",
+   "date": "2020-03-11",
+   "title": "Pandemic breaks supply chains",
+   "kind": "cause",
+   "summary": "COVID-19 shut factories, ports and warehouses around the world just as Americans switched from buying services to buying goods. Too much demand chased too few goods, and shipping costs soared.",
+   "why": "When goods can't be made or moved fast enough, sellers raise prices. Bernanke and Blanchard find these supply shocks drove most of the early surge.",
+   "who": [
+    {
+     "name": "Factory and port workers worldwide",
+     "role": "Sent home by lockdowns"
+    },
+    {
+     "name": "China's government",
+     "role": "Zero-COVID lockdowns of factory cities and ports"
+    },
+    {
+     "name": "Shipping lines",
+     "role": "Rationed containers and raised freight rates"
+    },
+    {
+     "name": "US households",
+     "role": "Bought far more goods than usual"
+    }
+   ],
+   "sources": [
+    {
+     "outlet": "New York Fed",
+     "title": "Global Supply Chain Pressure Index",
+     "url": "https://www.newyorkfed.org/research/policy/gscpi"
+    },
+    {
+     "outlet": "Brookings / PIIE",
+     "title": "What caused the U.S. pandemic-era inflation? (Bernanke & Blanchard)",
+     "url": "https://www.brookings.edu/articles/what-caused-the-u-s-pandemic-era-inflation/",
+     "date": "2023-05-23"
+    }
+   ],
+   "children": [
+    {
+     "id": "factories-and-ports-shut-down",
+     "date": "2020-03-15",
+     "title": "Factories and ports shut down",
+     "kind": "event",
+     "summary": "Lockdowns closed plants across Asia, Europe and North America in spring 2020, and rolling closures in China kept hitting output into 2022.",
+     "why": "Less output for the same or higher demand means higher prices.",
+     "who": [
+      {
+       "name": "China's government",
+       "role": "Ran zero-COVID lockdowns into 2022"
+      },
+      {
+       "name": "Manufacturers",
+       "role": "Cut or paused output"
+      },
+      {
+       "name": "Port operators",
+       "role": "Ran short of staff"
+      }
+     ],
+     "sources": [
+      {
+       "outlet": "New York Fed",
+       "title": "Global Supply Chain Pressure Index",
+       "url": "https://www.newyorkfed.org/research/policy/gscpi"
+      },
+      {
+       "outlet": "Brookings / PIIE",
+       "title": "What caused the U.S. pandemic-era inflation? (Bernanke & Blanchard)",
+       "url": "https://www.brookings.edu/articles/what-caused-the-u-s-pandemic-era-inflation/",
+       "date": "2023-05-23"
+      }
+     ]
+    },
+    {
+     "id": "spending-shifts-from-services-to-goods",
+     "date": "2020-06-01",
+     "title": "Spending shifts from services to goods",
+     "kind": "mechanism",
+     "summary": "Stuck at home, people stopped spending on travel, restaurants and concerts and bought furniture, electronics and exercise gear instead.",
+     "why": "Goods supply chains are built for steady demand. A sudden jump overwhelmed them, so goods prices rose fast while services prices stalled.",
+     "who": [
+      {
+       "name": "US households",
+       "role": "Moved spending to goods"
+      },
+      {
+       "name": "Online retailers",
+       "role": "Order volumes jumped"
+      }
+     ],
+     "sources": [
+      {
+       "outlet": "Brookings / PIIE",
+       "title": "What caused the U.S. pandemic-era inflation? (Bernanke & Blanchard)",
+       "url": "https://www.brookings.edu/articles/what-caused-the-u-s-pandemic-era-inflation/",
+       "date": "2023-05-23"
+      },
+      {
+       "outlet": "San Francisco Fed",
+       "title": "Why Is U.S. Inflation Higher than in Other Countries?",
+       "url": "https://www.frbsf.org/research-and-insights/publications/economic-letter/2022/03/why-is-us-inflation-higher-than-in-other-countries/",
+       "date": "2022-03-28"
+      }
+     ]
+    },
+    {
+     "id": "chip-shortage-hits-car-supply",
+     "date": "2021-01-15",
+     "title": "Chip shortage hits car supply",
+     "kind": "event",
+     "summary": "Automakers cancelled chip orders early in the pandemic, then could not get them back when demand returned. New car output fell and buyers turned to used cars.",
+     "why": "With few new cars, used car prices jumped 45.2% in the year to June 2021, a big single driver of early CPI gains.",
+     "who": [
+      {
+       "name": "Automakers",
+       "role": "Cut output for lack of chips"
+      },
+      {
+       "name": "Chipmakers",
+       "role": "Prioritised electronics customers"
+      },
+      {
+       "name": "Used car dealers",
+       "role": "Raised prices on scarce stock"
+      }
+     ],
+     "sources": [
+      {
+       "outlet": "U.S. Bureau of Labor Statistics",
+       "title": "CPI, June 2021: used cars and trucks up 45.2% in a year",
+       "url": "https://www.bls.gov/news.release/archives/cpi_07132021.htm",
+       "date": "2021-07-13"
+      }
+     ]
+    },
+    {
+     "id": "ships-pile-up-off-us-ports",
+     "date": "2021-10-15",
+     "title": "Ships pile up off US ports",
+     "kind": "event",
+     "summary": "Container ships queued for weeks off Los Angeles and Long Beach in late 2021. The New York Fed's supply chain pressure index hit a record around the end of 2021.",
+     "why": "Delays and record freight rates added to the cost of nearly every imported good.",
+     "who": [
+      {
+       "name": "Ports of Los Angeles and Long Beach",
+       "role": "Main entry for Asian imports, badly backed up"
+      },
+      {
+       "name": "Shipping lines",
+       "role": "Charged record freight rates"
+      },
+      {
+       "name": "Biden administration",
+       "role": "Pushed ports to run around the clock"
+      }
+     ],
+     "sources": [
+      {
+       "outlet": "New York Fed",
+       "title": "Global Supply Chain Pressure Index",
+       "url": "https://www.newyorkfed.org/research/policy/gscpi"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "washington-pours-in-relief-money",
+   "date": "2020-03-27",
+   "title": "Washington pours in relief money",
+   "kind": "policy",
+   "summary": "Congress passed about $5 trillion of pandemic relief in a year: the CARES Act, the December 2020 relief bill and the American Rescue Plan. It included stimulus checks, extra unemployment pay and business loans.",
+   "why": "The money kept households afloat, but it also gave them savings to spend when supply was short. The San Francisco Fed estimated US fiscal support added about 3 percentage points to inflation by the end of 2021.",
+   "who": [
+    {
+     "name": "Congress",
+     "role": "Wrote and passed the bills"
+    },
+    {
+     "name": "Donald Trump",
+     "role": "Signed the 2020 bills"
+    },
+    {
+     "name": "Joe Biden",
+     "role": "Signed the American Rescue Plan"
+    },
+    {
+     "name": "US households",
+     "role": "Received checks and benefits"
+    }
+   ],
+   "sources": [
+    {
+     "outlet": "San Francisco Fed",
+     "title": "Why Is U.S. Inflation Higher than in Other Countries?",
+     "url": "https://www.frbsf.org/research-and-insights/publications/economic-letter/2022/03/why-is-us-inflation-higher-than-in-other-countries/",
+     "date": "2022-03-28"
+    },
+    {
+     "outlet": "Brookings / PIIE",
+     "title": "What caused the U.S. pandemic-era inflation? (Bernanke & Blanchard)",
+     "url": "https://www.brookings.edu/articles/what-caused-the-u-s-pandemic-era-inflation/",
+     "date": "2023-05-23"
+    }
+   ],
+   "children": [
+    {
+     "id": "cares-act-2-2-trillion",
+     "date": "2020-03-27",
+     "title": "CARES Act ($2.2 trillion)",
+     "kind": "policy",
+     "summary": "The first big relief law: $1,200 checks, $600 a week in extra unemployment pay, and forgivable small business loans (PPP).",
+     "who": [
+      {
+       "name": "Congress",
+       "role": "Passed it almost unanimously"
+      },
+      {
+       "name": "Donald Trump",
+       "role": "Signed it"
+      },
+      {
+       "name": "Small businesses",
+       "role": "Received PPP loans"
+      }
+     ],
+     "sources": [
+      {
+       "outlet": "Congress.gov",
+       "title": "H.R.748, CARES Act",
+       "url": "https://www.congress.gov/bill/116th-congress/house-bill/748",
+       "date": "2020-03-27"
+      }
+     ]
+    },
+    {
+     "id": "december-2020-relief-900-billion",
+     "date": "2020-12-27",
+     "title": "December 2020 relief ($900 billion)",
+     "kind": "policy",
+     "summary": "Part of the Consolidated Appropriations Act, 2021: $600 checks and extended unemployment aid.",
+     "who": [
+      {
+       "name": "Congress",
+       "role": "Passed it with the year-end spending bill"
+      },
+      {
+       "name": "Donald Trump",
+       "role": "Signed it"
+      }
+     ],
+     "sources": [
+      {
+       "outlet": "Congress.gov",
+       "title": "H.R.133, Consolidated Appropriations Act, 2021",
+       "url": "https://www.congress.gov/bill/116th-congress/house-bill/133",
+       "date": "2020-12-27"
+      }
+     ]
+    },
+    {
+     "id": "american-rescue-plan-1-9-trillion",
+     "date": "2021-03-11",
+     "title": "American Rescue Plan ($1.9 trillion)",
+     "kind": "policy",
+     "summary": "$1,400 checks, a bigger child tax credit and aid to states, passed on a party-line vote while the economy was already recovering.",
+     "why": "It landed on top of a recovering economy, so critics argued it pushed demand past what supply could deliver.",
+     "who": [
+      {
+       "name": "Joe Biden",
+       "role": "Proposed and signed it"
+      },
+      {
+       "name": "Congressional Democrats",
+       "role": "Passed it without Republican votes"
+      },
+      {
+       "name": "State and local governments",
+       "role": "Got $350 billion"
+      }
+     ],
+     "sources": [
+      {
+       "outlet": "Congress.gov",
+       "title": "H.R.1319, American Rescue Plan Act of 2021",
+       "url": "https://www.congress.gov/bill/117th-congress/house-bill/1319",
+       "date": "2021-03-11"
+      },
+      {
+       "outlet": "San Francisco Fed",
+       "title": "Why Is U.S. Inflation Higher than in Other Countries?",
+       "url": "https://www.frbsf.org/research-and-insights/publications/economic-letter/2022/03/why-is-us-inflation-higher-than-in-other-countries/",
+       "date": "2022-03-28"
+      }
+     ],
+     "children": [
+      {
+       "id": "summers-warns-of-overheating",
+       "date": "2021-02-04",
+       "title": "Summers warns of overheating",
+       "kind": "debate",
+       "summary": "Former Treasury Secretary Larry Summers warned that a package this size could set off inflation not seen in a generation. Most officials disagreed at the time.",
+       "who": [
+        {
+         "name": "Larry Summers",
+         "role": "Former Treasury Secretary, Democrat"
+        },
+        {
+         "name": "Biden White House",
+         "role": "Rejected the warning"
+        }
+       ],
+       "sources": [
+        {
+         "outlet": "TIME",
+         "title": "Larry Summers' warning on Biden's stimulus",
+         "url": "https://time.com/5937432/larry-summers-joe-biden/",
+         "date": "2021-02"
+        },
+        {
+         "outlet": "Axios",
+         "title": "The stimulus debate: Is it too big?",
+         "url": "https://www.axios.com/2021/02/11/stimulus-inflation-stocks",
+         "date": "2021-02-11"
+        }
+       ]
+      },
+      {
+       "id": "sf-fed-relief-added-about-3-points",
+       "date": "2022-03-28",
+       "title": "SF Fed: relief added about 3 points",
+       "kind": "debate",
+       "summary": "Economists at the San Francisco Fed compared the US with other rich countries and found US fiscal support may have raised inflation by about 3 percentage points by the end of 2021.",
+       "who": [
+        {
+         "name": "San Francisco Fed researchers",
+         "role": "Wrote the study"
+        }
+       ],
+       "sources": [
+        {
+         "outlet": "San Francisco Fed",
+         "title": "Why Is U.S. Inflation Higher than in Other Countries?",
+         "url": "https://www.frbsf.org/research-and-insights/publications/economic-letter/2022/03/why-is-us-inflation-higher-than-in-other-countries/",
+         "date": "2022-03-28"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "households-sit-on-extra-savings",
+     "date": "2021-06-01",
+     "title": "Households sit on extra savings",
+     "kind": "mechanism",
+     "summary": "With checks arriving and little to spend on, households built up roughly $2 trillion in savings beyond normal by 2021, then spent it down through 2022 and 2023.",
+     "why": "Savings let people keep buying even as prices rose, so firms could keep raising prices.",
+     "who": [
+      {
+       "name": "US households",
+       "role": "Saved, then spent the extra"
+      }
+     ],
+     "sources": [
+      {
+       "outlet": "Federal Reserve Board",
+       "title": "Excess Savings during the COVID-19 Pandemic (FEDS Notes)",
+       "url": "https://www.federalreserve.gov/econres/notes/feds-notes/excess-savings-during-the-covid-19-pandemic-20221021.html",
+       "date": "2022-10-21"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fed-cuts-rates-to-zero",
+   "date": "2020-03-15",
+   "title": "Fed cuts rates to zero",
+   "kind": "policy",
+   "summary": "The Federal Reserve cut its rate to near zero and began buying hundreds of billions of dollars of bonds to keep markets working. It kept rates there for two years.",
+   "why": "Cheap borrowing boosts spending and asset prices. Keeping it in place while inflation climbed through 2021 let demand run hot.",
+   "who": [
+    {
+     "name": "Federal Reserve (FOMC)",
+     "role": "Sets interest rates"
+    },
+    {
+     "name": "Jerome Powell",
+     "role": "Fed chair, 2018-2026"
+    }
+   ],
+   "sources": [
+    {
+     "outlet": "Federal Reserve",
+     "title": "Federal Reserve issues FOMC statement (rate cut to 0-0.25%)",
+     "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20200315a.htm",
+     "date": "2020-03-15"
+    }
+   ],
+   "children": [
+    {
+     "id": "new-rule-let-inflation-run-above-2",
+     "date": "2020-08-27",
+     "title": "New rule: let inflation run above 2%",
+     "kind": "policy",
+     "summary": "The Fed changed its strategy to aim for inflation that averages 2% over time, meaning it would let inflation run 'moderately above 2 percent for some time' after periods below it.",
+     "why": "It made the Fed slower to react when prices started rising in 2021.",
+     "who": [
+      {
+       "name": "Federal Reserve (FOMC)",
+       "role": "Adopted the new framework"
+      }
+     ],
+     "sources": [
+      {
+       "outlet": "Federal Reserve",
+       "title": "FOMC approves updates to its Statement on Longer-Run Goals",
+       "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20200827a.htm",
+       "date": "2020-08-27"
+      }
+     ]
+    },
+    {
+     "id": "fed-drops-the-word-transitory",
+     "date": "2021-11-30",
+     "title": "Fed drops the word 'transitory'",
+     "kind": "event",
+     "summary": "Through most of 2021 the Fed called inflation 'transitory'. On November 30, 2021, Powell told the Senate it was time to retire the word.",
+     "why": "Waiting gave inflation time to spread from cars and goods to services and wages.",
+     "who": [
+      {
+       "name": "Jerome Powell",
+       "role": "Fed chair"
+      },
+      {
+       "name": "Senate Banking Committee",
+       "role": "Questioned him"
+      }
+     ],
+     "sources": [
+      {
+       "outlet": "Yahoo Finance",
+       "title": "Fed Chairman Jerome Powell retires the word 'transitory' in describing inflation",
+       "url": "https://news.yahoo.com/fed-chairman-jerome-powell-retires-the-word-transitory-in-describing-inflation-162510896.html",
+       "date": "2021-11-30"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hiring-boom-pushes-up-wages",
+   "date": "2021-04-01",
+   "title": "Hiring boom pushes up wages",
+   "kind": "mechanism",
+   "summary": "As the economy reopened, employers could not hire fast enough. Job openings hit about two per unemployed person and workers quit at record rates for better pay.",
+   "why": "Bernanke and Blanchard find the tight labor market played a small part at first but became the main thing keeping inflation high later, through wages in services.",
+   "who": [
+    {
+     "name": "Employers",
+     "role": "Raised pay to hire and keep staff"
+    },
+    {
+     "name": "Workers",
+     "role": "Switched jobs for higher wages"
+    }
+   ],
+   "sources": [
+    {
+     "outlet": "Brookings / PIIE",
+     "title": "What caused the U.S. pandemic-era inflation? (Bernanke & Blanchard)",
+     "url": "https://www.brookings.edu/articles/what-caused-the-u-s-pandemic-era-inflation/",
+     "date": "2023-05-23"
+    }
+   ],
+   "children": [
+    {
+     "id": "record-4-5-million-quits",
+     "date": "2021-11-30",
+     "title": "Record 4.5 million quits",
+     "kind": "event",
+     "summary": "In November 2021, 4.5 million workers quit their jobs, a record, in what became known as the Great Resignation.",
+     "who": [
+      {
+       "name": "Workers",
+       "role": "Quit for better offers"
+      },
+      {
+       "name": "Employers",
+       "role": "Competed with higher pay"
+      }
+     ],
+     "sources": [
+      {
+       "outlet": "U.S. Bureau of Labor Statistics",
+       "title": "Job Openings and Labor Turnover, November 2021",
+       "url": "https://www.bls.gov/news.release/archives/jolts_01042022.htm",
+       "date": "2022-01-04"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bird-flu-wipes-out-egg-laying-hens",
+   "date": "2022-02-08",
+   "title": "Bird flu wipes out egg-laying hens",
+   "kind": "cause",
+   "summary": "A highly pathogenic bird flu outbreak that began in US flocks in February 2022 has led to the culling of well over 100 million birds. Egg prices hit a record average of $6.23 a dozen in March 2025.",
+   "why": "Infected flocks must be destroyed, so the supply of eggs falls sharply and takes months to rebuild.",
+   "who": [
+    {
+     "name": "USDA (APHIS)",
+     "role": "Tracks outbreaks and pays for culling"
+    },
+    {
+     "name": "Egg producers",
+     "role": "Lost whole flocks"
+    },
+    {
+     "name": "Wild birds",
+     "role": "Spread the virus"
+    }
+   ],
+   "sources": [
+    {
+     "outlet": "USDA APHIS",
+     "title": "Confirmations of HPAI in commercial and backyard flocks",
+     "url": "https://www.aphis.usda.gov/livestock-poultry-disease/avian/avian-influenza/hpai-detections/commercial-backyard-flocks"
+    },
+    {
+     "outlet": "FRED, St. Louis Fed",
+     "title": "Average price: eggs, grade A, large, per dozen",
+     "url": "https://fred.stlouisfed.org/series/APU0000708111"
+    }
+   ],
+   "children": [
+    {
+     "id": "usda-s-1-billion-egg-plan",
+     "date": "2025-02-26",
+     "title": "USDA's $1 billion egg plan",
+     "kind": "response",
+     "summary": "Agriculture Secretary Brooke Rollins announced up to $1 billion for biosecurity, farmer relief, vaccine research and egg imports. Prices fell back through spring 2025.",
+     "who": [
+      {
+       "name": "Brooke Rollins",
+       "role": "Agriculture Secretary"
+      },
+      {
+       "name": "USDA",
+       "role": "Runs the program"
+      }
+     ],
+     "sources": [
+      {
+       "outlet": "USDA APHIS",
+       "title": "USDA Invests Up To $1 Billion to Combat Avian Flu and Reduce Egg Prices",
+       "url": "https://www.aphis.usda.gov/news/agency-announcements/usda-invests-1-billion-combat-avian-flu-reduce-egg-prices",
+       "date": "2025-02-26"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "russia-invades-ukraine",
+   "date": "2022-02-24",
+   "title": "Russia invades Ukraine",
+   "kind": "event",
+   "summary": "Russia's full-scale invasion of Ukraine set off what the World Bank called the largest commodity shock since the 1970s, in oil, gas, wheat and fertilizer.",
+   "why": "Russia is a top exporter of oil, gas and fertilizer, and Russia and Ukraine together grow a big share of the world's wheat. Sanctions and fighting cut supply.",
+   "who": [
+    {
+     "name": "Russia (Vladimir Putin)",
+     "role": "Launched the invasion"
+    },
+    {
+     "name": "Ukraine",
+     "role": "Defending; a major grain exporter"
+    },
+    {
+     "name": "US, EU and allies",
+     "role": "Imposed sanctions on Russian energy"
+    }
+   ],
+   "sources": [
+    {
+     "outlet": "World Bank",
+     "title": "Food and Energy Price Shocks from Ukraine War Could Last for Years",
+     "url": "https://www.worldbank.org/en/news/press-release/2022/04/26/food-and-energy-price-shocks-from-ukraine-war",
+     "date": "2022-04-26"
+    }
+   ],
+   "children": [
+    {
+     "id": "gas-hits-a-record-5-02",
+     "date": "2022-06-14",
+     "title": "Gas hits a record $5.02",
+     "kind": "effect",
+     "summary": "The US average price of regular gasoline hit an all-time high of $5.02 a gallon in June 2022.",
+     "why": "Gasoline is a big, visible part of household spending, and fuel costs feed into shipping and food prices.",
+     "who": [
+      {
+       "name": "Oil producers and OPEC+",
+       "role": "Did not raise output enough to offset Russian losses"
+      },
+      {
+       "name": "Drivers",
+       "role": "Paid record prices"
+      }
+     ],
+     "sources": [
+      {
+       "outlet": "PBS NewsHour",
+       "title": "Gas prices in U.S. hit record Labor Day high thanks to Iran war and refinery issues",
+       "url": "https://pbs.org/newshour/nation/gas-prices-in-u-s-hit-record-labor-day-high-thanks-to-iran-war-and-refinery-issues",
+       "date": "2026-09"
+      },
+      {
+       "outlet": "U.S. Energy Information Administration",
+       "title": "Gasoline and diesel fuel update",
+       "url": "https://www.eia.gov/petroleum/gasdiesel/"
+      }
+     ]
+    },
+    {
+     "id": "grain-and-fertilizer-prices-jump",
+     "date": "2022-03-15",
+     "title": "Grain and fertilizer prices jump",
+     "kind": "effect",
+     "summary": "Black Sea grain shipments stopped in the first months of the war, and fertilizer prices spiked because Russia and Belarus are major suppliers.",
+     "why": "Higher grain and fertilizer costs raise food prices worldwide.",
+     "who": [
+      {
+       "name": "Russia",
+       "role": "Blockaded Ukrainian ports"
+      },
+      {
+       "name": "Ukraine",
+       "role": "Grain exports cut off"
+      },
+      {
+       "name": "Farmers",
+       "role": "Paid more for fertilizer"
+      }
+     ],
+     "sources": [
+      {
+       "outlet": "World Bank",
+       "title": "Food and Energy Price Shocks from Ukraine War Could Last for Years",
+       "url": "https://www.worldbank.org/en/news/press-release/2022/04/26/food-and-energy-price-shocks-from-ukraine-war",
+       "date": "2022-04-26"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "companies-widen-profit-margins",
+   "date": "2021-12-01",
+   "title": "Companies widen profit margins",
+   "kind": "debate",
+   "summary": "Corporate profits hit records during the surge. Kansas City Fed economists found rising markups contributed a lot to inflation in 2021 but little in 2022. Economists still disagree on how much this mattered.",
+   "why": "When demand is strong and everyone expects price rises, firms can raise prices by more than their own costs went up.",
+   "who": [
+    {
+     "name": "Large companies",
+     "role": "Raised prices"
+    },
+    {
+     "name": "Kansas City Fed researchers",
+     "role": "Measured the effect"
+    }
+   ],
+   "sources": [
+    {
+     "outlet": "Kansas City Fed",
+     "title": "Corporate profits contributed a lot to inflation in 2021 but little in 2022",
+     "url": "https://kansascityfed.org/research/economic-bulletin/corporate-profits-contributed-a-lot-to-inflation-in-2021-but-little-in-2022"
+    },
+    {
+     "outlet": "Kansas City Fed",
+     "title": "How Much Have Record Corporate Profits Contributed to Recent Inflation?",
+     "url": "https://www.kansascityfed.org/research/economic-review/how-much-have-record-corporate-profits-contributed-to-recent-inflation/"
+    }
+   ]
+  },
+  {
+   "id": "inflation-peaks-at-9-1",
+   "date": "2022-06-30",
+   "title": "Inflation peaks at 9.1%",
+   "kind": "effect",
+   "summary": "Consumer prices rose 9.1% in the year to June 2022, the fastest in about 40 years, led by gasoline, food and shelter.",
+   "who": [
+    {
+     "name": "U.S. Bureau of Labor Statistics",
+     "role": "Measures the CPI"
+    }
+   ],
+   "sources": [
+    {
+     "outlet": "U.S. Bureau of Labor Statistics",
+     "title": "CPI, June 2022: all items up 9.1% in a year",
+     "url": "https://www.bls.gov/news.release/archives/cpi_07132022.htm",
+     "date": "2022-07-13"
+    },
+    {
+     "outlet": "FRED, St. Louis Fed",
+     "title": "Consumer Price Index for All Urban Consumers",
+     "url": "https://fred.stlouisfed.org/series/CPIAUCSL"
+    }
+   ]
+  },
+  {
+   "id": "fed-raises-rates-fast",
+   "date": "2022-03-16",
+   "title": "Fed raises rates fast",
+   "kind": "response",
+   "summary": "The Fed raised rates 11 times in 16 months, from near zero to 5.25-5.5%, the fastest tightening in decades. Inflation fell to about 3% by mid-2023 without a recession, and the Fed began cutting in September 2024.",
+   "why": "Higher rates make borrowing costly, cooling spending and hiring so prices rise more slowly.",
+   "who": [
+    {
+     "name": "Federal Reserve (FOMC)",
+     "role": "Raised rates"
+    },
+    {
+     "name": "Jerome Powell",
+     "role": "Fed chair"
+    },
+    {
+     "name": "Borrowers",
+     "role": "Paid more for mortgages, cars and credit cards"
+    }
+   ],
+   "sources": [
+    {
+     "outlet": "Federal Reserve",
+     "title": "FOMC statement, March 16, 2022 (first hike)",
+     "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20220316a.htm",
+     "date": "2022-03-16"
+    }
+   ],
+   "children": [
+    {
+     "id": "biggest-hike-since-1994",
+     "date": "2022-06-15",
+     "title": "Biggest hike since 1994",
+     "kind": "response",
+     "summary": "After the hot May 2022 CPI report, the Fed raised rates by three-quarters of a point at once.",
+     "who": [
+      {
+       "name": "Federal Reserve (FOMC)",
+       "role": "Voted for the hike"
+      }
+     ],
+     "sources": [
+      {
+       "outlet": "Federal Reserve",
+       "title": "FOMC statement, June 15, 2022",
+       "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20220615a.htm",
+       "date": "2022-06-15"
+      }
+     ]
+    },
+    {
+     "id": "rates-top-out-at-5-25-5-5",
+     "date": "2023-07-26",
+     "title": "Rates top out at 5.25-5.5%",
+     "kind": "response",
+     "summary": "The last hike of the cycle. Rates stayed at this level for over a year.",
+     "who": [
+      {
+       "name": "Federal Reserve (FOMC)",
+       "role": "Voted for the hike"
+      }
+     ],
+     "sources": [
+      {
+       "outlet": "Federal Reserve",
+       "title": "FOMC statement, July 26, 2023",
+       "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20230726a.htm",
+       "date": "2023-07-26"
+      }
+     ]
+    },
+    {
+     "id": "fed-starts-cutting",
+     "date": "2024-09-18",
+     "title": "Fed starts cutting",
+     "kind": "response",
+     "summary": "With inflation near 2.5%, the Fed cut by half a point, its first cut since 2020.",
+     "who": [
+      {
+       "name": "Federal Reserve (FOMC)",
+       "role": "Voted for the cut"
+      }
+     ],
+     "sources": [
+      {
+       "outlet": "Federal Reserve",
+       "title": "FOMC statement, September 18, 2024",
+       "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20240918a.htm",
+       "date": "2024-09-18"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rents-and-housing-costs-climb",
+   "date": "2022-09-01",
+   "title": "Rents and housing costs climb",
+   "kind": "mechanism",
+   "summary": "Shelter is about a third of the CPI. Rents jumped in 2021-22 and, because leases reset slowly, kept pushing measured inflation up long after other prices cooled.",
+   "why": "The US has built too few homes for years, and high mortgage rates after 2022 kept owners from selling, so supply stayed tight.",
+   "who": [
+    {
+     "name": "Renters",
+     "role": "Faced big increases at renewal"
+    },
+    {
+     "name": "Landlords",
+     "role": "Raised rents"
+    },
+    {
+     "name": "Homeowners with cheap mortgages",
+     "role": "Stayed put instead of selling"
+    }
+   ],
+   "sources": [
+    {
+     "outlet": "U.S. Bureau of Labor Statistics",
+     "title": "Consumer Price Index",
+     "url": "https://www.bls.gov/cpi/"
+    },
+    {
+     "outlet": "Brookings / PIIE",
+     "title": "What caused the U.S. pandemic-era inflation? (Bernanke & Blanchard)",
+     "url": "https://www.brookings.edu/articles/what-caused-the-u-s-pandemic-era-inflation/",
+     "date": "2023-05-23"
+    }
+   ],
+   "children": [
+    {
+     "id": "mortgage-rates-near-8",
+     "date": "2023-10-26",
+     "title": "Mortgage rates near 8%",
+     "kind": "effect",
+     "summary": "The average 30-year mortgage rate reached 7.79% in late October 2023, the highest since 2000.",
+     "why": "Owners locked into 3% loans would not sell, which froze the supply of homes for sale.",
+     "who": [
+      {
+       "name": "Freddie Mac",
+       "role": "Publishes the weekly rate survey"
+      },
+      {
+       "name": "Homebuyers",
+       "role": "Priced out"
+      }
+     ],
+     "sources": [
+      {
+       "outlet": "Freddie Mac",
+       "title": "Primary Mortgage Market Survey",
+       "url": "https://www.freddiemac.com/pmms"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "electricity-bills-rise-faster-than-price",
+   "date": "2024-07-30",
+   "title": "Electricity bills rise faster than prices",
+   "kind": "cause",
+   "summary": "Power prices have outpaced overall inflation since 2024. Fast-growing demand from AI data centers, costly grid upgrades and higher natural gas prices are all part of it.",
+   "why": "Utilities pass the cost of new plants, transmission lines and capacity payments on to every customer's bill.",
+   "who": [
+    {
+     "name": "Data center builders (AI companies)",
+     "role": "Driving most new demand"
+    },
+    {
+     "name": "PJM Interconnection",
+     "role": "Runs the grid for 13 states and DC; its capacity auctions raised prices"
+    },
+    {
+     "name": "Utilities",
+     "role": "Pass costs to customers"
+    },
+    {
+     "name": "State regulators",
+     "role": "Approve rate increases"
+    }
+   ],
+   "sources": [
+    {
+     "outlet": "Columbia Center on Global Energy Policy",
+     "title": "The effects of load growth on electricity prices in the United States: a literature review",
+     "url": "https://www.energypolicy.columbia.edu/publications/the-effects-of-load-growth-on-electricity-prices-in-the-united-states-a-literature-review/"
+    },
+    {
+     "outlet": "Fortune",
+     "title": "Electricity bills are surging, and it's not just data centers",
+     "url": "https://fortune.com/2026/05/20/electricity-bills-surging-not-just-data-centers/",
+     "date": "2026-05-20"
+    },
+    {
+     "outlet": "USAFacts",
+     "title": "Are AI data centers driving up your electric bill?",
+     "url": "https://usafacts.org/articles/are-ai-data-centers-driving-up-your-electric-bill/"
+    }
+   ],
+   "children": [
+    {
+     "id": "grid-auction-costs-jump",
+     "date": "2025-01-01",
+     "title": "Grid auction costs jump",
+     "kind": "mechanism",
+     "summary": "PJM, the largest US grid operator, saw capacity auction prices soar as data center demand grew faster than new power plants. Its own market monitor tied much of the increase to data centers.",
+     "who": [
+      {
+       "name": "PJM Interconnection",
+       "role": "Runs the auction"
+      },
+      {
+       "name": "Data centers",
+       "role": "New demand"
+      },
+      {
+       "name": "Households in PJM states",
+       "role": "Pay higher bills"
+      }
+     ],
+     "sources": [
+      {
+       "outlet": "Fast Company",
+       "title": "AI data centers driving electricity bills higher, PJM report says",
+       "url": "https://fastcompany.com/91574300/ai-data-centers-driving-electricity-bills-higher-pjm-report"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tariffs-on-imports",
+   "date": "2025-02-01",
+   "title": "Tariffs on imports",
+   "kind": "policy",
+   "summary": "From February 2025 the Trump administration raised tariffs on almost every trading partner, pushing the average US tariff to its highest level in about a century. The Supreme Court struck down the emergency tariffs in February 2026, but most were rebuilt under other laws by July 2026.",
+   "why": "A tariff is a tax paid by the US company that imports the good. Research summarised by PIIE finds US buyers bore about 90% of the 2025 tariffs, and one study puts the added inflation at about 0.8 points by early 2026.",
+   "who": [
+    {
+     "name": "Donald Trump",
+     "role": "Ordered the tariffs"
+    },
+    {
+     "name": "Howard Lutnick",
+     "role": "Commerce Secretary; runs Section 232 cases"
+    },
+    {
+     "name": "Scott Bessent",
+     "role": "Treasury Secretary; led China talks"
+    },
+    {
+     "name": "Jamieson Greer",
+     "role": "US Trade Representative; runs Section 301 cases"
+    },
+    {
+     "name": "US Customs and Border Protection",
+     "role": "Collects the duties"
+    },
+    {
+     "name": "US importers and retailers",
+     "role": "Pay the tariff, then raise prices"
+    },
+    {
+     "name": "US consumers",
+     "role": "Pay most of the cost in the end"
+    },
+    {
+     "name": "Trading partners",
+     "role": "Canada, Mexico, China, EU, Japan and others"
+    }
+   ],
+   "sources": [
+    {
+     "outlet": "Yale Budget Lab",
+     "title": "Tariff tracking and estimates",
+     "url": "https://budgetlab.yale.edu/topics/trade"
+    },
+    {
+     "outlet": "PIIE",
+     "title": "Who pays tariffs? Insights from recent research",
+     "url": "https://www.piie.com/blogs/realtime-economics/2026/who-pays-tariffs-insights-recent-research",
+     "date": "2026-08-03"
+    }
+   ],
+   "children": [
+    {
+     "id": "fentanyl-tariffs-on-canada-mexico-china",
+     "date": "2025-02-01",
+     "title": "'Fentanyl' tariffs on Canada, Mexico, China",
+     "kind": "policy",
+     "summary": "Using the International Emergency Economic Powers Act (IEEPA), Trump ordered 25% tariffs on Canada and Mexico and 10% on China, citing fentanyl and migration. China's rate was doubled to 20% in March; goods that meet the USMCA trade deal rules were later exempted.",
+     "why": "Canada, Mexico and China are the three biggest sources of US imports, so the tariffs touched cars, produce, lumber and electronics.",
+     "who": [
+      {
+       "name": "Donald Trump",
+       "role": "Declared the emergency"
+      },
+      {
+       "name": "Canada",
+       "role": "Hit back with its own tariffs"
+      },
+      {
+       "name": "Mexico (Claudia Sheinbaum)",
+       "role": "Negotiated delays"
+      },
+      {
+       "name": "China",
+       "role": "Retaliated against US goods"
+      }
+     ],
+     "sources": [
+      {
+       "outlet": "The White House",
+       "title": "Fact Sheet: President Trump Imposes Tariffs on Imports from Canada, Mexico and China",
+       "url": "https://www.whitehouse.gov/fact-sheets/2025/02/fact-sheet-president-donald-j-trump-imposes-tariffs-on-imports-from-canada-mexico-and-china/",
+       "date": "2025-02-01"
+      },
+      {
+       "outlet": "The White House",
+       "title": "Fact Sheet: President Trump Proceeds with Tariffs on Imports from Canada and Mexico",
+       "url": "https://www.whitehouse.gov/fact-sheets/2025/03/fact-sheet-president-donald-j-trump-proceeds-with-tariffs-on-imports-from-canada-and-mexico/",
+       "date": "2025-03"
+      }
+     ],
+     "children": [
+      {
+       "id": "carve-out-for-usmca-goods",
+       "date": "2025-03-06",
+       "title": "Carve-out for USMCA goods",
+       "kind": "response",
+       "summary": "After automakers warned of disruption, goods that qualify under the USMCA were exempted, which covered most trade with Canada and Mexico.",
+       "who": [
+        {
+         "name": "Automakers",
+         "role": "Lobbied for relief"
+        },
+        {
+         "name": "Donald Trump",
+         "role": "Granted the exemption"
+        }
+       ],
+       "sources": [
+        {
+         "outlet": "The White House",
+         "title": "Fact Sheet: President Trump Adjusts Tariffs on Canada and Mexico to Minimize Disruption to the Automotive Industry",
+         "url": "https://www.whitehouse.gov/fact-sheets/2025/03/fact-sheet-president-donald-j-trump-adjusts-tariffs-on-canada-and-mexico-to-minimize-disruption-to-the-automotive-industry/",
+         "date": "2025-03"
+        }
+       ]
+      },
+      {
+       "id": "new-50-tariffs-on-canadian-goods",
+       "date": "2026-07-20",
+       "title": "New 50% tariffs on Canadian goods",
+       "kind": "policy",
+       "summary": "Under Section 338 of the Tariff Act of 1930, Trump ordered an extra 50% tariff on Canadian goods such as wine, hockey sticks and cement, citing Canada's car, alcohol and dairy rules. Energy and potash were excluded.",
+       "who": [
+        {
+         "name": "Donald Trump",
+         "role": "Signed three proclamations"
+        },
+        {
+         "name": "Canada",
+         "role": "Target; its provinces had banned US alcohol"
+        }
+       ],
+       "sources": [
+        {
+         "outlet": "The White House",
+         "title": "Fact Sheet: President Trump Imposes Additional Tariffs on Canada",
+         "url": "https://www.whitehouse.gov/fact-sheets/2026/07/fact-sheet-president-donald-j-trump-imposes-additional-tariffs-on-canada/",
+         "date": "2026-07-20"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "steel-aluminum-and-copper-tariffs",
+     "date": "2025-03-12",
+     "title": "Steel, aluminum and copper tariffs",
+     "kind": "policy",
+     "summary": "Under Section 232 (national security), steel and aluminum tariffs went to 25% in March 2025 and 50% in June; copper was added at 50% in July. An April 2026 overhaul taxes the full value of metal-heavy products.",
+     "why": "Metals go into cars, appliances, cans, tools and buildings, so the cost spreads well beyond the metals themselves. US steelmakers also gain room to raise their own prices.",
+     "who": [
+      {
+       "name": "Donald Trump",
+       "role": "Signed the proclamations"
+      },
+      {
+       "name": "Commerce Department",
+       "role": "Ran the Section 232 investigations"
+      },
+      {
+       "name": "US steel and aluminum makers",
+       "role": "Protected from imports"
+      },
+      {
+       "name": "Manufacturers that use metal",
+       "role": "Pay more for inputs"
+      },
+      {
+       "name": "Canada",
+       "role": "Largest supplier of US steel and aluminum"
+      }
+     ],
+     "sources": [
+      {
+       "outlet": "The White House",
+       "title": "Adjusting Imports of Aluminum and Steel into the United States (50%)",
+       "url": "https://www.whitehouse.gov/presidential-actions/2025/06/adjusting-imports-of-aluminum-and-steel-into-the-united-states/",
+       "date": "2025-06-03"
+      }
+     ],
+     "children": [
+      {
+       "id": "metal-tariffs-cover-full-product-value",
+       "date": "2026-04-02",
+       "title": "Metal tariffs cover full product value",
+       "kind": "policy",
+       "summary": "Products made almost entirely of steel, aluminum or copper pay 50% of their full value, other metal-heavy products 25%, and products with 15% or less metal content are dropped.",
+       "who": [
+        {
+         "name": "Donald Trump",
+         "role": "Signed the proclamation"
+        },
+        {
+         "name": "Importers of metal goods",
+         "role": "Pay on full value"
+        }
+       ],
+       "sources": [
+        {
+         "outlet": "The White House",
+         "title": "Fact Sheet: President Trump Strengthens Tariffs on Steel, Aluminum, and Copper Imports",
+         "url": "https://www.whitehouse.gov/fact-sheets/2026/04/fact-sheet-president-donald-j-trump-strengthens-tariffs-on-steel-aluminum-and-copper-imports/",
+         "date": "2026-04-02"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "liberation-day-tariffs-on-every-country",
+     "date": "2025-04-02",
+     "title": "'Liberation Day' tariffs on every country",
+     "kind": "policy",
+     "summary": "Trump declared trade deficits a national emergency and set a 10% tariff on almost all imports, with higher 'reciprocal' rates for about 60 countries.",
+     "why": "It was the broadest tariff increase in modern US history, reaching goods that domestic factories don't make at all, like coffee and bananas.",
+     "who": [
+      {
+       "name": "Donald Trump",
+       "role": "Announced it in the Rose Garden"
+      },
+      {
+       "name": "Peter Navarro",
+       "role": "Trade adviser behind the plan"
+      },
+      {
+       "name": "Almost every US trading partner",
+       "role": "Hit with new rates"
+      }
+     ],
+     "sources": [
+      {
+       "outlet": "The White House",
+       "title": "Fact Sheet: President Trump Declares National Emergency to Increase our Competitive Edge",
+       "url": "https://www.whitehouse.gov/fact-sheets/2025/04/fact-sheet-president-donald-j-trump-declares-national-emergency-to-increase-our-competitive-edge-protect-our-sovereignty-and-strengthen-our-national-and-economic-security/",
+       "date": "2025-04-02"
+      },
+      {
+       "outlet": "The White House",
+       "title": "Regulating Imports with a Reciprocal Tariff (executive order)",
+       "url": "https://www.whitehouse.gov/presidential-actions/2025/04/regulating-imports-with-a-reciprocal-tariff-to-rectify-trade-practices-that-contribute-to-large-and-persistent-annual-united-states-goods-trade-deficits/",
+       "date": "2025-04-02"
+      }
+     ],
+     "children": [
+      {
+       "id": "us-and-china-escalate-to-145",
+       "date": "2025-04-09",
+       "title": "US and China escalate to 145%",
+       "kind": "event",
+       "summary": "Each side raised tariffs in turns until US tariffs on Chinese goods reached 145% and China's on US goods 125%, nearly halting trade between them.",
+       "who": [
+        {
+         "name": "Donald Trump",
+         "role": "Raised US rates"
+        },
+        {
+         "name": "China (Xi Jinping)",
+         "role": "Matched each increase"
+        }
+       ],
+       "sources": [
+        {
+         "outlet": "The White House",
+         "title": "Joint Statement on U.S.-China Economic and Trade Meeting in Geneva",
+         "url": "https://www.whitehouse.gov/briefings-statements/2025/05/joint-statement-on-u-s-china-economic-and-trade-meeting-in-geneva/",
+         "date": "2025-05-12"
+        }
+       ],
+       "children": [
+        {
+         "id": "geneva-truce-cuts-rates",
+         "date": "2025-05-12",
+         "title": "Geneva truce cuts rates",
+         "kind": "response",
+         "summary": "After talks in Geneva, both sides cut their extra tariffs by 115 points for 90 days, leaving US tariffs on China around 30%.",
+         "who": [
+          {
+           "name": "Scott Bessent",
+           "role": "Led the US side"
+          },
+          {
+           "name": "Jamieson Greer",
+           "role": "US Trade Representative"
+          },
+          {
+           "name": "He Lifeng",
+           "role": "China's vice premier"
+          }
+         ],
+         "sources": [
+          {
+           "outlet": "The White House",
+           "title": "Joint Statement on U.S.-China Economic and Trade Meeting in Geneva",
+           "url": "https://www.whitehouse.gov/briefings-statements/2025/05/joint-statement-on-u-s-china-economic-and-trade-meeting-in-geneva/",
+           "date": "2025-05-12"
+          }
+         ]
+        },
+        {
+         "id": "trump-xi-deal-halves-fentanyl-tariff",
+         "date": "2025-11-01",
+         "title": "Trump-Xi deal halves fentanyl tariff",
+         "kind": "response",
+         "summary": "After Trump and Xi met in South Korea, the US cut the fentanyl tariff on China from 20% to 10% and China paused new export controls on rare earths and resumed buying US soybeans.",
+         "who": [
+          {
+           "name": "Donald Trump",
+           "role": "Met Xi in Busan"
+          },
+          {
+           "name": "Xi Jinping",
+           "role": "China's leader"
+          },
+          {
+           "name": "US soybean farmers",
+           "role": "Regained Chinese buyers"
+          }
+         ],
+         "sources": [
+          {
+           "outlet": "The White House",
+           "title": "Fact Sheet: President Trump Strikes Deal on Economic and Trade Relations with China",
+           "url": "https://www.whitehouse.gov/fact-sheets/2025/11/fact-sheet-president-donald-j-trump-strikes-deal-on-economic-and-trade-relations-with-china/",
+           "date": "2025-11-01"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "country-rates-and-trade-deals",
+       "date": "2025-07-31",
+       "title": "Country rates and trade deals",
+       "kind": "policy",
+       "summary": "After a pause, the higher country rates took effect in August 2025, adjusted by deals: about 15% for the EU and Japan, 10% for the UK, and higher for countries without deals.",
+       "who": [
+        {
+         "name": "Donald Trump",
+         "role": "Set the final rates"
+        },
+        {
+         "name": "EU, Japan, UK, Vietnam and others",
+         "role": "Signed framework deals"
+        }
+       ],
+       "sources": [
+        {
+         "outlet": "The White House",
+         "title": "Further Modifying the Reciprocal Tariff Rates",
+         "url": "https://www.whitehouse.gov/presidential-actions/2025/07/further-modifying-the-reciprocal-tariff-rates/",
+         "date": "2025-07-31"
+        },
+        {
+         "outlet": "Yale Budget Lab",
+         "title": "Tariff tracking and estimates",
+         "url": "https://budgetlab.yale.edu/topics/trade"
+        }
+       ]
+      },
+      {
+       "id": "tariffs-lifted-on-beef-coffee-bananas",
+       "date": "2025-11-14",
+       "title": "Tariffs lifted on beef, coffee, bananas",
+       "kind": "response",
+       "summary": "Facing voter anger over grocery prices, the White House exempted a list of farm goods the US can't grow enough of, including coffee, tea, bananas, beef and some fertilizers.",
+       "why": "An admission that the tariffs were raising food prices.",
+       "who": [
+        {
+         "name": "Donald Trump",
+         "role": "Signed the order"
+        },
+        {
+         "name": "Grocery shoppers",
+         "role": "Paying record beef and coffee prices"
+        }
+       ],
+       "sources": [
+        {
+         "outlet": "The White House",
+         "title": "Fact Sheet: President Trump Modifies the Scope of the Reciprocal Tariffs with Respect to Certain Agricultural Products",
+         "url": "https://www.whitehouse.gov/fact-sheets/2025/11/fact-sheet-following-trade-deal-announcements-president-donald-j-trump-modifies-the-scope-of-the-reciprocal-tariffs-with-respect-to-certain-agricultural-products/",
+         "date": "2025-11-14"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "duty-free-small-parcels-end",
+     "date": "2025-07-30",
+     "title": "Duty-free small parcels end",
+     "kind": "policy",
+     "summary": "The 'de minimis' rule let packages under $800 enter tax-free. It ended for China in May 2025 and for every country on August 29, 2025.",
+     "why": "Cheap online orders from sites like Shein and Temu now pay tariffs and fees, so those prices rose.",
+     "who": [
+      {
+       "name": "Donald Trump",
+       "role": "Ordered the change"
+      },
+      {
+       "name": "Shein, Temu and other online sellers",
+       "role": "Lost the tax-free route"
+      },
+      {
+       "name": "US Customs and Border Protection",
+       "role": "Now inspects and taxes millions of parcels"
+      }
+     ],
+     "sources": [
+      {
+       "outlet": "The White House",
+       "title": "Suspending Duty-Free De Minimis Treatment for All Countries",
+       "url": "https://www.whitehouse.gov/presidential-actions/2025/07/suspending-duty-free-de-minimis-treatment-for-all-countries/",
+       "date": "2025-07-30"
+      }
+     ]
+    },
+    {
+     "id": "who-ends-up-paying",
+     "date": "2025-05-15",
+     "title": "Who ends up paying",
+     "kind": "mechanism",
+     "summary": "The importer pays the tariff at the border. The question is how much of it reaches shelf prices. Evidence through 2026 says most of it.",
+     "who": [
+      {
+       "name": "Importers",
+       "role": "Pay the duty"
+      },
+      {
+       "name": "Retailers",
+       "role": "Decide how much to pass on"
+      },
+      {
+       "name": "Consumers",
+       "role": "Pay the rest"
+      },
+      {
+       "name": "Economists",
+       "role": "Measured the split"
+      }
+     ],
+     "sources": [
+      {
+       "outlet": "PIIE",
+       "title": "Who pays tariffs? Insights from recent research",
+       "url": "https://www.piie.com/blogs/realtime-economics/2026/who-pays-tariffs-insights-recent-research",
+       "date": "2026-08-03"
+      }
+     ],
+     "children": [
+      {
+       "id": "walmart-warns-of-price-rises",
+       "date": "2025-05-15",
+       "title": "Walmart warns of price rises",
+       "kind": "event",
+       "summary": "Walmart said tariffs were too big to absorb and prices would rise. Trump replied that Walmart should 'eat the tariffs'.",
+       "who": [
+        {
+         "name": "Walmart (Doug McMillon)",
+         "role": "Largest US retailer"
+        },
+        {
+         "name": "Donald Trump",
+         "role": "Told Walmart not to pass costs on"
+        }
+       ],
+       "sources": [
+        {
+         "outlet": "PBS NewsHour",
+         "title": "Walmart will raise prices due to tariff costs",
+         "url": "https://www.pbs.org/newshour/economy/walmart-will-raise-prices-due-to-tariff-costs",
+         "date": "2025-05-15"
+        },
+        {
+         "outlet": "Axios",
+         "title": "Trump threatens Walmart, demands it 'eat the tariffs'",
+         "url": "https://www.axios.com/2025/05/17/trump-walmart-tariffs",
+         "date": "2025-05-17"
+        }
+       ]
+      },
+      {
+       "id": "studies-us-buyers-paid-about-90",
+       "date": "2026-08-03",
+       "title": "Studies: US buyers paid about 90%",
+       "kind": "debate",
+       "summary": "Several 2026 studies find US buyers (firms and consumers) bore about 90% of the 2025 tariffs. One finds full pass-through to consumer prices after about seven months; another finds about 0.8 points added to the CPI by early 2026.",
+       "who": [
+        {
+         "name": "Kimberly Clausing and Maurice Obstfeld (PIIE)",
+         "role": "Reviewed the research"
+        },
+        {
+         "name": "Alberto Cavallo and coauthors",
+         "role": "Tracked prices online"
+        },
+        {
+         "name": "Mary Amiti and coauthors",
+         "role": "Measured pass-through"
+        }
+       ],
+       "sources": [
+        {
+         "outlet": "PIIE",
+         "title": "Who pays tariffs? Insights from recent research",
+         "url": "https://www.piie.com/blogs/realtime-economics/2026/who-pays-tariffs-insights-recent-research",
+         "date": "2026-08-03"
+        }
+       ]
+      },
+      {
+       "id": "shrinkflation-hides-part-of-it",
+       "date": "2026-08-03",
+       "title": "Shrinkflation hides part of it",
+       "kind": "mechanism",
+       "summary": "One study finds retailers replaced products with smaller or cheaper versions, so price indexes understate how much tariffs raised costs.",
+       "who": [
+        {
+         "name": "Retailers and brands",
+         "role": "Changed products"
+        },
+        {
+         "name": "Bai, Jaccard and Stumpner",
+         "role": "Authors of the study"
+        }
+       ],
+       "sources": [
+        {
+         "outlet": "PIIE",
+         "title": "Who pays tariffs? Insights from recent research",
+         "url": "https://www.piie.com/blogs/realtime-economics/2026/who-pays-tariffs-insights-recent-research",
+         "date": "2026-08-03"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "supreme-court-strikes-down-emergency-tar",
+     "date": "2026-02-20",
+     "title": "Supreme Court strikes down emergency tariffs",
+     "kind": "event",
+     "summary": "In Learning Resources v. Trump, the Court ruled 6-3 that IEEPA does not let the president impose tariffs, voiding the fentanyl and 'Liberation Day' tariffs. Section 232 metal and car tariffs were not affected.",
+     "why": "The ruling cut the average tariff rate sharply on paper, but the administration replaced most of it within days and months.",
+     "who": [
+      {
+       "name": "Chief Justice John Roberts",
+       "role": "Wrote the majority opinion"
+      },
+      {
+       "name": "Learning Resources and hand2mind",
+       "role": "Toy makers that sued"
+      },
+      {
+       "name": "V.O.S. Selections and 11 other plaintiffs",
+       "role": "Small businesses and 12 states that sued"
+      },
+      {
+       "name": "Donald Trump",
+       "role": "Ended IEEPA collections the same day"
+      }
+     ],
+     "sources": [
+      {
+       "outlet": "Council on Foreign Relations",
+       "title": "The Supreme Court clipped Trump's tariff powers and opened new trade battle fronts",
+       "url": "https://www.cfr.org/articles/the-supreme-court-clipped-trumps-tariff-powers-and-opened-new-trade-battle-fronts",
+       "date": "2026-02"
+      },
+      {
+       "outlet": "SCOTUSblog",
+       "title": "A breakdown of the court's tariff decision",
+       "url": "https://www.scotusblog.com/2026/02/a-breakdown-of-the-courts-tariff-decision/",
+       "date": "2026-02"
+      },
+      {
+       "outlet": "The White House",
+       "title": "Ending Certain Tariff Actions",
+       "url": "https://www.whitehouse.gov/presidential-actions/2026/02/ending-certain-tariff-actions/",
+       "date": "2026-02-20"
+      }
+     ],
+     "children": [
+      {
+       "id": "10-bridge-tariff-for-150-days",
+       "date": "2026-02-24",
+       "title": "10% 'bridge' tariff for 150 days",
+       "kind": "policy",
+       "summary": "Trump used Section 122 of the Trade Act of 1974, which allows a tariff of up to 15% for 150 days, to put a 10% duty on most imports through July 24, 2026.",
+       "who": [
+        {
+         "name": "Donald Trump",
+         "role": "Imposed it"
+        },
+        {
+         "name": "Congress",
+         "role": "Did not extend it"
+        }
+       ],
+       "sources": [
+        {
+         "outlet": "The White House",
+         "title": "Fact Sheet: President Trump Imposes a Temporary Import Duty to Address Fundamental International Payment Problems",
+         "url": "https://www.whitehouse.gov/fact-sheets/2026/02/fact-sheet-president-donald-j-trump-imposes-a-temporary-import-duty-to-address-fundamental-international-payment-problems/",
+         "date": "2026-02"
+        },
+        {
+         "outlet": "Council on Foreign Relations",
+         "title": "The Supreme Court clipped Trump's tariff powers and opened new trade battle fronts",
+         "url": "https://www.cfr.org/articles/the-supreme-court-clipped-trumps-tariff-powers-and-opened-new-trade-battle-fronts",
+         "date": "2026-02"
+        }
+       ]
+      },
+      {
+       "id": "importers-chase-refunds",
+       "date": "2026-02-21",
+       "title": "Importers chase refunds",
+       "kind": "event",
+       "summary": "Importers are owed refunds with interest on IEEPA duties they paid. The cases went back to the Court of International Trade, and customs refunds are expected to be slow.",
+       "why": "Refunds go to importers, not to shoppers who already paid higher prices.",
+       "who": [
+        {
+         "name": "US Customs and Border Protection",
+         "role": "Processes refunds"
+        },
+        {
+         "name": "Court of International Trade",
+         "role": "Oversees the remanded cases"
+        },
+        {
+         "name": "Importers",
+         "role": "Filing claims"
+        }
+       ],
+       "sources": [
+        {
+         "outlet": "Council on Foreign Relations",
+         "title": "The Supreme Court clipped Trump's tariff powers and opened new trade battle fronts",
+         "url": "https://www.cfr.org/articles/the-supreme-court-clipped-trumps-tariff-powers-and-opened-new-trade-battle-fronts",
+         "date": "2026-02"
+        }
+       ]
+      },
+      {
+       "id": "tariffs-rebuilt-under-section-301",
+       "date": "2026-07-24",
+       "title": "Tariffs rebuilt under Section 301",
+       "kind": "policy",
+       "summary": "USTR opened a Section 301 case against 60 trading partners in March, citing failure to ban forced-labor goods. From July 24, 2026 most of their goods pay 10% or 12.5%, covering about 99% of imports from them.",
+       "why": "It restored a broad tariff wall almost as the 150-day bridge expired, so import costs did not fall back.",
+       "who": [
+        {
+         "name": "USTR (Jamieson Greer)",
+         "role": "Ran the investigation"
+        },
+        {
+         "name": "60 trading partners",
+         "role": "Including the EU, Japan, India, Mexico, Canada"
+        },
+        {
+         "name": "Burlap and Barrel, Collective Horology",
+         "role": "Filed a class action"
+        },
+        {
+         "name": "Learning Resources and others",
+         "role": "Sued again"
+        }
+       ],
+       "sources": [
+        {
+         "outlet": "Morgan Lewis",
+         "title": "US administration rebuilds global tariff program under Section 301",
+         "url": "https://www.morganlewis.com/pubs/2026/07/us-administration-rebuilds-global-tariff-program-under-section-301",
+         "date": "2026-07"
+        },
+        {
+         "outlet": "Holland & Knight",
+         "title": "New Section 301 forced-labor tariffs imposed on 60 countries",
+         "url": "https://www.hklaw.com/en/insights/publications/2026/07/and-the-tariff-beat-goes-on",
+         "date": "2026-07"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "war-with-iran-shuts-hormuz",
+   "date": "2026-02-28",
+   "title": "War with Iran shuts Hormuz",
+   "kind": "event",
+   "summary": "On February 28, 2026 the US and Israel launched strikes on Iran. Iran's Revolutionary Guard attacked shipping and Gulf energy sites, and traffic through the Strait of Hormuz, which normally carries about a fifth of the world's oil, nearly stopped. The IEA called it the largest supply disruption in the history of the oil market.",
+   "why": "Oil passed $100 a barrel within days. US gasoline went from $2.98 the day before the war to $4.15 by April, and the March 2026 CPI jumped 0.9% in a single month.",
+   "who": [
+    {
+     "name": "United States and Israel",
+     "role": "Launched the strikes"
+    },
+    {
+     "name": "Iran (IRGC)",
+     "role": "Closed the strait and hit shipping and energy sites"
+    },
+    {
+     "name": "Gulf producers (Saudi Arabia, Qatar, UAE, Iraq, Kuwait)",
+     "role": "Cut output"
+    },
+    {
+     "name": "Shipping insurers",
+     "role": "Pulled cover"
+    },
+    {
+     "name": "International Energy Agency",
+     "role": "Released emergency stocks"
+    }
+   ],
+   "sources": [
+    {
+     "outlet": "IEMed",
+     "title": "The Iran War and How the World Sleepwalked into an Energy Crisis",
+     "url": "https://www.iemed.org/publication/the-iran-war-and-how-the-world-sleepwalked-into-an-energy-crisis/",
+     "date": "2026-03"
+    },
+    {
+     "outlet": "PBS NewsHour",
+     "title": "Soaring gas prices lead to biggest monthly inflation spike in four years in March",
+     "url": "https://www.pbs.org/newshour/economy/soaring-gas-prices-leads-to-biggest-monthly-inflation-spike-in-four-years-in-march",
+     "date": "2026-04-10"
+    },
+    {
+     "outlet": "Al Jazeera",
+     "title": "How US-Israel attacks on Iran threaten the Strait of Hormuz, oil markets",
+     "url": "https://www.aljazeera.com/news/2026/3/1/how-us-israel-attacks-on-iran-threaten-the-strait-of-hormuz-oil-markets",
+     "date": "2026-03-01"
+    }
+   ],
+   "children": [
+    {
+     "id": "strait-of-hormuz-closes",
+     "date": "2026-03-01",
+     "title": "Strait of Hormuz closes",
+     "kind": "event",
+     "summary": "The IRGC declared the strait closed and enforced it with drone and missile attacks. Insurers withdrew cover and traffic fell from about 130 ships a day to almost none.",
+     "who": [
+      {
+       "name": "Iran (IRGC)",
+       "role": "Attacked ships"
+      },
+      {
+       "name": "P&I insurance clubs",
+       "role": "Withdrew or repriced cover"
+      },
+      {
+       "name": "Saudi Arabia and UAE",
+       "role": "Bypass pipelines carry only about 30% of normal flows"
+      }
+     ],
+     "sources": [
+      {
+       "outlet": "IEMed",
+       "title": "The Iran War and How the World Sleepwalked into an Energy Crisis",
+       "url": "https://www.iemed.org/publication/the-iran-war-and-how-the-world-sleepwalked-into-an-energy-crisis/",
+       "date": "2026-03"
+      },
+      {
+       "outlet": "Al Jazeera",
+       "title": "Oil prices jump as US and Iran trade attacks over Strait of Hormuz",
+       "url": "https://www.aljazeera.com/news/2026/7/13/oil-prices-jump-as-us-and-iran-trade-attacks-over-strait-of-hormuz",
+       "date": "2026-07-13"
+      }
+     ]
+    },
+    {
+     "id": "gulf-gas-and-oil-plants-hit",
+     "date": "2026-03-18",
+     "title": "Gulf gas and oil plants hit",
+     "kind": "event",
+     "summary": "QatarEnergy halted LNG exports, then Iran struck Ras Laffan after Israel hit Iran's South Pars field, crippling about 17% of Qatar's LNG capacity for years. Saudi, UAE and Iraqi sites were also targeted.",
+     "why": "Damaged plants keep supply short even after the shooting stops.",
+     "who": [
+      {
+       "name": "Israel",
+       "role": "Struck South Pars"
+      },
+      {
+       "name": "Iran",
+       "role": "Struck Ras Laffan and Gulf oil fields"
+      },
+      {
+       "name": "QatarEnergy",
+       "role": "Supplies about 18% of world LNG"
+      },
+      {
+       "name": "Saudi Aramco",
+       "role": "Ras Tanura refinery targeted"
+      }
+     ],
+     "sources": [
+      {
+       "outlet": "IEMed",
+       "title": "The Iran War and How the World Sleepwalked into an Energy Crisis",
+       "url": "https://www.iemed.org/publication/the-iran-war-and-how-the-world-sleepwalked-into-an-energy-crisis/",
+       "date": "2026-03"
+      }
+     ]
+    },
+    {
+     "id": "iea-releases-emergency-oil",
+     "date": "2026-03-11",
+     "title": "IEA releases emergency oil",
+     "kind": "response",
+     "summary": "The International Energy Agency coordinated a release of strategic reserves, only the sixth in its history.",
+     "why": "Reserves soften a shock but run down. By autumn, low stocks left the world with few buffers.",
+     "who": [
+      {
+       "name": "International Energy Agency",
+       "role": "Coordinated the release"
+      },
+      {
+       "name": "Member governments",
+       "role": "Released stocks"
+      }
+     ],
+     "sources": [
+      {
+       "outlet": "IEMed",
+       "title": "The Iran War and How the World Sleepwalked into an Energy Crisis",
+       "url": "https://www.iemed.org/publication/the-iran-war-and-how-the-world-sleepwalked-into-an-energy-crisis/",
+       "date": "2026-03"
+      }
+     ]
+    },
+    {
+     "id": "truce-then-fighting-resumes",
+     "date": "2026-06-17",
+     "title": "Truce, then fighting resumes",
+     "kind": "event",
+     "summary": "The US and Iran signed a memorandum on ending the war on June 17 and oil fell back. In July, the two traded strikes again over control of the strait and traffic dropped.",
+     "who": [
+      {
+       "name": "United States (CENTCOM)",
+       "role": "Struck Iranian targets"
+      },
+      {
+       "name": "Iran",
+       "role": "Attacked ships and Gulf states"
+      }
+     ],
+     "sources": [
+      {
+       "outlet": "Al Jazeera",
+       "title": "Oil prices jump as US and Iran trade attacks over Strait of Hormuz",
+       "url": "https://www.aljazeera.com/news/2026/7/13/oil-prices-jump-as-us-and-iran-trade-attacks-over-strait-of-hormuz",
+       "date": "2026-07-13"
+      }
+     ]
+    },
+    {
+     "id": "why-pump-prices-stayed-high",
+     "date": "2026-09-05",
+     "title": "Why pump prices stayed high",
+     "kind": "mechanism",
+     "summary": "Even after Hormuz partly reopened, gasoline hit a record Labor Day average of $4.14 and diesel a record $5.85, and gasoline was up 37% in a year by October.",
+     "who": [
+      {
+       "name": "AAA",
+       "role": "Tracks pump prices"
+      },
+      {
+       "name": "Chris Wright",
+       "role": "Energy Secretary"
+      }
+     ],
+     "sources": [
+      {
+       "outlet": "PBS NewsHour",
+       "title": "Gas prices in U.S. hit record Labor Day high thanks to Iran war and refinery issues",
+       "url": "https://pbs.org/newshour/nation/gas-prices-in-u-s-hit-record-labor-day-high-thanks-to-iran-war-and-refinery-issues",
+       "date": "2026-09"
+      },
+      {
+       "outlet": "CNN Business (via KRDO)",
+       "title": "If the Strait of Hormuz is open, why are gas and diesel so expensive?",
+       "url": "https://krdo.com/money/cnn-business-consumer/2026/10/09/if-the-strait-of-hormuz-is-open-why-are-gas-and-diesel-so-expensive/",
+       "date": "2026-10-09"
+      },
+      {
+       "outlet": "U.S. Bureau of Labor Statistics",
+       "title": "CPI, October 2026 (no 12-month figures after the 2025 shutdown gap)",
+       "url": "https://www.bls.gov/news.release/archives/cpi_11102026.htm",
+       "date": "2026-11-10"
+      }
+     ],
+     "children": [
+      {
+       "id": "shipping-and-insurance-costs-soar",
+       "date": "2026-09-06",
+       "title": "Shipping and insurance costs soar",
+       "kind": "mechanism",
+       "summary": "Hiring a supertanker from the Gulf to China rose from about $65,000 a day to $1.6 million, and moving a barrel out of the Gulf from about $2 to $33.",
+       "who": [
+        {
+         "name": "Tanker owners",
+         "role": "Charge war-risk rates"
+        },
+        {
+         "name": "Insurers",
+         "role": "Charge $30-40 million per round trip"
+        },
+        {
+         "name": "Crews",
+         "role": "Paid up to $25,000 a trip"
+        }
+       ],
+       "sources": [
+        {
+         "outlet": "CNN Business (via KRDO)",
+         "title": "If the Strait of Hormuz is open, why are gas and diesel so expensive?",
+         "url": "https://krdo.com/money/cnn-business-consumer/2026/10/09/if-the-strait-of-hormuz-is-open-why-are-gas-and-diesel-so-expensive/",
+         "date": "2026-10-09"
+        }
+       ]
+      },
+      {
+       "id": "us-refineries-maxed-out",
+       "date": "2026-09-07",
+       "title": "US refineries maxed out",
+       "kind": "mechanism",
+       "summary": "US refineries ran at about 98% of capacity in late summer, leaving no room to make more fuel, and seasonal maintenance and hurricane risk cut into output.",
+       "who": [
+        {
+         "name": "US refiners",
+         "role": "Running flat out"
+        }
+       ],
+       "sources": [
+        {
+         "outlet": "PBS NewsHour",
+         "title": "Gas prices in U.S. hit record Labor Day high thanks to Iran war and refinery issues",
+         "url": "https://pbs.org/newshour/nation/gas-prices-in-u-s-hit-record-labor-day-high-thanks-to-iran-war-and-refinery-issues",
+         "date": "2026-09"
+        },
+        {
+         "outlet": "CNN Business (via KRDO)",
+         "title": "If the Strait of Hormuz is open, why are gas and diesel so expensive?",
+         "url": "https://krdo.com/money/cnn-business-consumer/2026/10/09/if-the-strait-of-hormuz-is-open-why-are-gas-and-diesel-so-expensive/",
+         "date": "2026-10-09"
+        }
+       ]
+      },
+      {
+       "id": "russian-and-chinese-fuel-exports-cut",
+       "date": "2026-09-08",
+       "title": "Russian and Chinese fuel exports cut",
+       "kind": "mechanism",
+       "summary": "Ukrainian drones keep hitting Russian refineries and Russia limited fuel exports. China also restricted its fuel exports.",
+       "why": "Less diesel and gasoline on the world market raises the global price the US pays.",
+       "who": [
+        {
+         "name": "Ukraine",
+         "role": "Drone strikes on refineries"
+        },
+        {
+         "name": "Russia",
+         "role": "Limited exports"
+        },
+        {
+         "name": "China",
+         "role": "Restricted exports"
+        }
+       ],
+       "sources": [
+        {
+         "outlet": "PBS NewsHour",
+         "title": "Gas prices in U.S. hit record Labor Day high thanks to Iran war and refinery issues",
+         "url": "https://pbs.org/newshour/nation/gas-prices-in-u-s-hit-record-labor-day-high-thanks-to-iran-war-and-refinery-issues",
+         "date": "2026-09"
+        },
+        {
+         "outlet": "CNN Business (via KRDO)",
+         "title": "If the Strait of Hormuz is open, why are gas and diesel so expensive?",
+         "url": "https://krdo.com/money/cnn-business-consumer/2026/10/09/if-the-strait-of-hormuz-is-open-why-are-gas-and-diesel-so-expensive/",
+         "date": "2026-10-09"
+        }
+       ]
+      },
+      {
+       "id": "red-sea-attacks",
+       "date": "2026-09-09",
+       "title": "Red Sea attacks",
+       "kind": "event",
+       "summary": "Houthi drone and missile attacks disrupted the Bab al-Mandeb strait, the other key Middle East shipping chokepoint.",
+       "who": [
+        {
+         "name": "Houthis (Yemen)",
+         "role": "Attacked ships"
+        }
+       ],
+       "sources": [
+        {
+         "outlet": "CNN Business (via KRDO)",
+         "title": "If the Strait of Hormuz is open, why are gas and diesel so expensive?",
+         "url": "https://krdo.com/money/cnn-business-consumer/2026/10/09/if-the-strait-of-hormuz-is-open-why-are-gas-and-diesel-so-expensive/",
+         "date": "2026-10-09"
+        }
+       ]
+      },
+      {
+       "id": "stockpiles-run-low",
+       "date": "2026-09-10",
+       "title": "Stockpiles run low",
+       "kind": "mechanism",
+       "summary": "Commercial and emergency stocks were drawn down heavily after the spring release, so traders pay a premium for scarce barrels.",
+       "who": [
+        {
+         "name": "IEA members",
+         "role": "Already used reserves"
+        },
+        {
+         "name": "Traders",
+         "role": "Pay up for physical oil"
+        }
+       ],
+       "sources": [
+        {
+         "outlet": "CNN Business (via KRDO)",
+         "title": "If the Strait of Hormuz is open, why are gas and diesel so expensive?",
+         "url": "https://krdo.com/money/cnn-business-consumer/2026/10/09/if-the-strait-of-hormuz-is-open-why-are-gas-and-diesel-so-expensive/",
+         "date": "2026-10-09"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fed-starts-raising-rates-again",
+   "date": "2026-09-16",
+   "title": "Fed starts raising rates again",
+   "kind": "response",
+   "summary": "Kevin Warsh replaced Jerome Powell as Fed chair in May 2026. With inflation rising again, the Fed raised rates on September 16, 2026, held at 3.75-4% on October 28, and meets again December 9-10.",
+   "why": "Warsh said inflation was 'too high' and had been for a long time, and that recent readings showed no real improvement in the underlying trend.",
+   "who": [
+    {
+     "name": "Kevin Warsh",
+     "role": "Fed chair since May 2026"
+    },
+    {
+     "name": "Federal Reserve (FOMC)",
+     "role": "Votes on rates"
+    },
+    {
+     "name": "Lisa Cook and Beth Hammack",
+     "role": "Voted for another hike in October"
+    },
+    {
+     "name": "Donald Trump",
+     "role": "Has pressed the Fed for lower rates"
+    }
+   ],
+   "sources": [
+    {
+     "outlet": "IBTimes",
+     "title": "Warsh strikes hawkish tone after delivering rate hike",
+     "url": "https://www.ibtimes.com/warsh-strikes-hawkish-tone-after-delivering-rate-hike-readings-do-not-tell-me-underlying-trends-3807535",
+     "date": "2026-09-16"
+    },
+    {
+     "outlet": "Stock Analysis",
+     "title": "Fed holds rates steady at 3.75% to 4.00% in a 10-2 vote",
+     "url": "https://stockanalysis.com/news/fed-holds-rates-steady-oct-2026/",
+     "date": "2026-10-28"
+    }
+   ],
+   "children": [
+    {
+     "id": "warsh-confirmed-as-fed-chair",
+     "date": "2026-05-13",
+     "title": "Warsh confirmed as Fed chair",
+     "kind": "event",
+     "summary": "The Senate confirmed Trump's pick Kevin Warsh to succeed Powell, whose term as chair ended in May. Powell said he would stay on the Fed board.",
+     "who": [
+      {
+       "name": "Kevin Warsh",
+       "role": "New chair"
+      },
+      {
+       "name": "Senate",
+       "role": "Confirmed him"
+      },
+      {
+       "name": "Jerome Powell",
+       "role": "Stayed on as a governor"
+      },
+      {
+       "name": "Donald Trump",
+       "role": "Nominated Warsh"
+      }
+     ],
+     "sources": [
+      {
+       "outlet": "OPB / NPR",
+       "title": "Senate confirms Kevin Warsh as next chair of the Federal Reserve",
+       "url": "https://www.opb.org/article/2026/05/13/senate-confirms-kevin-warsh-as-next-chair-of-the-federal-reserve/",
+       "date": "2026-05-13"
+      },
+      {
+       "outlet": "PBS NewsHour",
+       "title": "Powell says he will stay on Fed board after chair term ends",
+       "url": "https://pbs.org/newshour/show/powell-says-he-will-stay-on-fed-board-after-chair-term-ends-addressing-trumps-attacks"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "inflation-back-up-to-3-7",
+   "date": "2026-09-30",
+   "title": "Inflation back up to 3.7%",
+   "kind": "effect",
+   "summary": "After falling to 2.4% in February 2026, inflation rose to 3.3% in March and 3.7% in September, its highest since May. Energy alone added about 1.3 points. Prices rose another 0.4% in October; BLS can't publish a 12-month rate for October because the 2025 government shutdown stopped data collection a year earlier.",
+   "who": [
+    {
+     "name": "U.S. Bureau of Labor Statistics",
+     "role": "Measures the CPI"
+    }
+   ],
+   "sources": [
+    {
+     "outlet": "U.S. Bureau of Labor Statistics",
+     "title": "CPI, October 2026 (no 12-month figures after the 2025 shutdown gap)",
+     "url": "https://www.bls.gov/news.release/archives/cpi_11102026.htm",
+     "date": "2026-11-10"
+    },
+    {
+     "outlet": "PBS NewsHour",
+     "title": "Soaring gas prices lead to biggest monthly inflation spike in four years in March",
+     "url": "https://www.pbs.org/newshour/economy/soaring-gas-prices-leads-to-biggest-monthly-inflation-spike-in-four-years-in-march",
+     "date": "2026-04-10"
+    },
+    {
+     "outlet": "Omni Calculator",
+     "title": "US inflation hit 3.7% in September. Here's the one category behind a third of it",
+     "url": "https://www.omnicalculator.com/insights/finance/gas-prices-are-pushing-us-inflation-up-more-than-rent",
+     "date": "2026-10-16"
+    }
+   ]
+  }
+ ]
+}
