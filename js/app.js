@@ -1,314 +1,316 @@
-// Whotomadat: each story is a vertical metro line, each event a station.
-// Tap a station: other lines fade and a branch line (the event's own timeline) swings out.
-// Tap a branch stop: a spur grows from it with the stop's source articles.
-import * as THREE from 'three';
+// Whotomadat: why things happen, drawn as a metro map.
+// A topic (say, High inflation) is the main line running up the screen, today at the top.
+// Each station on it is one reason, in time order. Opening a station grows that reason's own
+// line at a right angle (across, then up, then across...), with its parts as stations, and so on
+// with no depth limit. A reason with nothing left to break down ends in a line of its sources.
 
 const $ = s => document.querySelector(s);
-const esc = x => String(x).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const esc = x => String(x ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-const easeOut = t => 1 - Math.pow(1 - t, 3);
-const easeBack = t => { const c = 1.7; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
+const safeUrl = u => /^https:\/\//.test(u || '') ? u : null;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const safeUrl = u => /^https:\/\//.test(u) ? u : null;
+const NS = 'http://www.w3.org/2000/svg';
 
-const map = $('#map'), box = $('.lbls'), card = $('#card'), spurEl = $('#spur');
-const lead = $('.lead path'), dots = $('.lead g'), back = $('#back');
+const map = $('#map'), world = $('#world'), rails = $('#rails'), lbls = $('#lbls'), card = $('#card'), crumbs = $('#crumbs');
+
+// line colours by depth: the topic's own colour for the main line, then this cycle for branches
+const PAL = ['#f2c200', '#14b8c4', '#ef8400', '#a77bff', '#76b900', '#3d8bff'];
+const KIND = { cause: '#c2271d', policy: '#1d6fd6', event: '#7a4ad8', mechanism: '#0e8c96', response: '#2e8b2e', effect: '#c76a00', debate: '#6b7280', topic: '#17181a' };
+const GT = 104, GV = 92, GH = 184;        // gaps: main line, vertical branches, horizontal branches
+
+/* ---------- dates ---------- */
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+function fmtDate(s) {
+  if (!s) return '';
+  const [y, m, d] = String(s).split('-').map(Number);
+  return m ? (d ? `${MON[m - 1]} ${d}, ${y}` : `${MON[m - 1]} ${y}`) : String(y);
+}
+const shortDate = s => { const [y, m] = String(s).split('-').map(Number); return m ? `${MON[m - 1]} ${y}` : String(y); };
 
 /* ---------- data ---------- */
-let data;
-try { data = await (await fetch('data/events.json')).json(); }
-catch (err) { $('#loading').textContent = 'Could not load data/events.json. Serve this folder over http (see README).'; throw err; }
-$('#loading').hidden = true;
+let index, topic, byId, path = [], fresh = null, cardOpen = false;
+try { index = await (await fetch('data/topics.json')).json(); }
+catch (err) { $('#loading').textContent = 'Could not load data/topics.json. Serve this folder over http (see README).'; throw err; }
+const sel = $('#topic');
+index.topics.forEach(t => { const o = document.createElement('option'); o.value = t.id; o.textContent = t.title + (t.place ? ' · ' + t.place : ''); sel.appendChild(o); });
+sel.onchange = () => { location.hash = sel.value; };
 
-const parse = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
-const start = parse(data.events.map(e => e.date).sort()[0]);
-const dayOf = s => Math.round((parse(s) - start) / 864e5);
-const dateOf = d => { const t = new Date(start); t.setDate(t.getDate() + d); return t; };
-const fmt = d => dateOf(d).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-const TODAY = dayOf(data.asOf);
-$('#asof').textContent = 'Today · ' + fmt(TODAY) + (data.sample ? ' · sample data' : '');
-
-const LINES = data.lines;
-const LI = Object.fromEntries(LINES.map((l, i) => [l.id, i]));
-const byId = id => LINES[LI[id]];
-const EV = data.events.map(e => ({ ...e, d: dayOf(e.date) }));
-LINES.forEach(L => L.st = EV.filter(e => e.lines.includes(L.id)).sort((a, b) => a.d - b.d));
-const lastOf = L => L.st[L.st.length - 1];
-
-/* lane position of line L at event e: shared events pull their lines together */
-function posOf(L, e, Y, off) {
-  const i = LI[L.id]; if (e.lines.length < 2) return Y(i);
-  const m = e.lines.reduce((s, id) => s + LI[id], 0) / e.lines.length;
-  return Y(m) + (i < m ? -off : off);
+async function loadTopic(id) {
+  const meta = index.topics.find(t => t.id === id) || index.topics[0];
+  const t = await (await fetch(meta.file)).json();
+  byId = new Map();
+  // give every node its parent, depth and time-sorted children; ids only need to be unique inside a topic
+  (function prep(n, parent, depth) {
+    n.parent = parent; n.depth = depth; byId.set(n.id, n);
+    n.kids = (n.children || []).map((c, i) => [c, i]).sort((a, b) => String(a[0].date).localeCompare(String(b[0].date)) || a[1] - b[1]).map(x => x[0]);
+    n.kids.forEach(k => prep(k, n, depth + 1));
+  })(t, null, 0);
+  topic = t; sel.value = t.id;
+  $('#asof').textContent = 'Updated ' + fmtDate(t.asOf);
+  document.title = t.title + ' · Whotomadat';
 }
-/* metro route: straight runs with 45-degree kinks into and out of interchanges */
-function route(L, A, Y, off, pad, from) {
-  const i = LI[L.id], pts = [[from, Y(i)]]; let pa = from, py = Y(i);
-  for (const e of L.st) {
-    const a = A(e.d), y = posOf(L, e, Y, off);
-    if (Math.abs(y - py) > 1e-6) {
-      const dy = Math.abs(y - py);
-      if (e.lines.length > 1) pts.push([a - pad - dy, py], [a - pad, y]); else pts.push([pa + pad, py], [pa + pad + dy, y]);
+
+/* ---------- layout: where every visible station goes ---------- */
+// Line at level L belongs to `owner` (the topic for L = 0, else path[L-1]).
+// Even levels run vertically (time goes up), odd levels run to the right.
+const lineColor = L => L === 0 ? topic.color : PAL[(L - 1) % PAL.length];
+function layout() {
+  const lines = [], pos = new Map();
+  pos.set(topic, { x: 0, y: GT });
+  const owners = [topic, ...path];
+  owners.forEach((owner, L) => {
+    const P = pos.get(owner), vert = L % 2 === 0, isSrc = !owner.kids.length && L > 0;
+    const items = isSrc ? (owner.sources || []).map(s => ({ src: s })) : owner.kids;
+    const gap = L === 0 ? GT : vert ? GV : GH;
+    const stops = items.map((it, k) => {
+      const q = vert ? { x: P.x, y: P.y - gap * (k + 1) } : { x: P.x + gap * (k + 1) + 30, y: P.y }   // +30 keeps the next vertical line's labels clear of this one's parent line;
+      if (!it.src) pos.set(it, q);
+      return { it, ...q };
+    });
+    lines.push({ L, owner, vert, isSrc, stops, P, color: lineColor(L) });
+  });
+  return { lines, pos };
+}
+
+/* ---------- drawing ---------- */
+const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent && parent.appendChild(e); return e; };
+let LAY;
+function render() {
+  rails.textContent = ''; lbls.textContent = '';
+  LAY = layout();
+  const gRails = el('g', {}, rails), gSt = el('g', {}, rails);
+  const depthOpen = path.length;
+  for (const ln of LAY.lines) {
+    const { L, owner, vert, stops, P, color } = ln;
+    const isNew = fresh === owner && !reduce;
+    const last = stops.length ? stops[stops.length - 1] : P;
+    const ext = L === 0 ? 70 : 46;
+    const end = vert ? { x: last.x, y: last.y - ext } : { x: last.x + ext, y: last.y };
+    const start = L === 0 ? { x: 0, y: GT + 34 } : P;
+    const d = `M${start.x} ${start.y}L${end.x} ${end.y}`;
+    const len = Math.hypot(end.x - start.x, end.y - start.y);
+    for (const cls of ['glow', 'core']) {
+      const p = el('path', { d, stroke: color, class: cls + (isNew ? ' grow' : '') }, gRails);
+      if (isNew) { p.style.strokeDasharray = len; p.style.setProperty('--len', len); }
+      if (cls === 'glow') p.style.filter = 'blur(4px)';
     }
-    pts.push([a, y]); pa = a; py = y;
+    // terminus bar at the far end; the main line ends at Today
+    const tk = vert ? `M${end.x - 14} ${end.y}L${end.x + 14} ${end.y}` : `M${end.x} ${end.y - 14}L${end.x} ${end.y + 14}`;
+    if (L === 0) {
+      el('path', { d: `M${end.x - 60} ${end.y}L${end.x + 60} ${end.y}`, class: 'today' }, gRails);
+      label(`Today · ${esc(fmtDate(topic.asOf))}`, end.x - 60, end.y, 'now');
+      el('path', { d: `M${start.x - 14} ${start.y}L${start.x + 14} ${start.y}`, stroke: color, class: 'tick' }, gRails);
+      label(`${esc(topic.title)}<span>${esc(topic.question || '')}</span>`, start.x, start.y + 4, 'ttl');
+    } else {
+      const tp = el('path', { d: tk, stroke: color, class: 'tick' + (isNew ? ' grow' : '') }, gRails);
+      if (isNew) { tp.style.strokeDasharray = 28; tp.style.setProperty('--len', 28); tp.style.animationDelay = '.55s'; }
+    }
+    stops.forEach((s, k) => {
+      const delay = isNew ? (0.12 + 0.55 * (k + 1) / (stops.length + 1)) + 's' : '';
+      const onPath = !s.it.src && path[L] === s.it;
+      const dim = depthOpen > L && !onPath;                 // a station on a line that already has an open branch, not on the path
+      const g = el('g', { class: 'st' + (s.it.src ? ' src' : '') + (onPath ? ' path' : '') + (onPath && L === depthOpen - 1 ? ' on' : '') + (dim ? ' dim' : ''),
+        transform: `translate(${s.x} ${s.y})`, tabindex: 0, role: 'button' }, gSt);
+      const gi = el('g', isNew ? { class: 'pop' } : {}, g);   // inner group so the pop-in scale doesn't replace the position
+      if (delay) gi.style.animationDelay = delay;
+      if (s.it.src) {
+        el('rect', { x: -8, y: -8, width: 16, height: 16, rx: 3, stroke: color }, gi);
+        g.setAttribute('aria-label', 'Source: ' + s.it.src.outlet + ', ' + s.it.src.title);
+        g.dataset.url = safeUrl(s.it.src.url) || '';
+      } else {
+        el('circle', { r: 13, class: 'halo', stroke: color }, gi);
+        el('circle', { r: 9, stroke: color }, gi);
+        g.setAttribute('aria-label', s.it.title + (s.it.kids.length ? `, ${s.it.kids.length} parts` : ''));
+        g.dataset.id = s.it.id;
+      }
+      // labels: left of vertical lines, under horizontal ones
+      const side = vert ? 'L' : 'B';
+      let lb;
+      if (s.it.src) {
+        const u = safeUrl(s.it.src.url);
+        lb = label(`<span class="o">${esc(s.it.src.outlet)}</span><b>${esc(s.it.src.title)}</b>`, s.x, s.y, side + ' src', u ? 'a' : 'div');
+        if (u) { lb.href = u; lb.target = '_blank'; lb.rel = 'noopener'; }
+      } else {
+        const n = s.it.kids.length;
+        lb = label(`<i>${esc(shortDate(s.it.date))}</i><b>${esc(s.it.title)}</b>${n ? `<span class="n">${n}</span>` : ''}`, s.x, s.y, side + (onPath ? ' on' : '') + (dim ? ' dim' : ''));
+        lb.dataset.id = s.it.id;
+      }
+      lb.style.setProperty('--c', color);
+      if (isNew) { lb.classList.add('pop'); lb.style.animationDelay = delay; }
+    });
   }
-  return pts.filter((q, k) => !k || Math.hypot(q[0] - pts[k - 1][0], q[1] - pts[k - 1][1]) > .05);
+  fresh = null;
+  renderCrumbs(); renderCard();
+}
+function label(html, x, y, cls, tag = 'div') {
+  const d = document.createElement(tag); d.className = 'lb ' + cls; d.innerHTML = html;
+  d.style.left = x + 'px'; d.style.top = y + 'px'; lbls.appendChild(d); return d;
 }
 
-/* ---------- scene ---------- */
-const ren = new THREE.WebGLRenderer({ antialias: true });
-ren.setPixelRatio(Math.min(devicePixelRatio, 2));
-map.prepend(ren.domElement);
-const sc = new THREE.Scene(), BG = 0x070b15;
-sc.background = new THREE.Color(BG); sc.fog = new THREE.Fog(BG, 20, 50);
-const cam = new THREE.PerspectiveCamera(50, 1, .1, 200);
-// a short date range (say one week) gets more room per day so stations don't crowd
-const K = clamp(24 / Math.max(TODAY, 1), .95, 3), OFF = .28, SPACING = 2.4;
-const Ad = d => d * K, Yl = v => (v - (LINES.length - 1) / 2) * SPACING;
-const grid = new THREE.GridHelper(240, 120, 0x1b2949, 0x0d1629);
-grid.rotation.x = Math.PI / 2; grid.position.set(0, 20, -1.4); sc.add(grid);
-
-function glowTex() {
-  const c = document.createElement('canvas'); c.width = c.height = 64;
-  const g = c.getContext('2d'), r = g.createRadialGradient(32, 32, 0, 32, 32, 32);
-  r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(.25, 'rgba(255,255,255,.45)'); r.addColorStop(1, 'rgba(255,255,255,0)');
-  g.fillStyle = r; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c);
+/* ---------- breadcrumb ---------- */
+function renderCrumbs() {
+  crumbs.textContent = '';
+  const add = (txt, color, fn) => {
+    if (crumbs.childElementCount) { const s = document.createElement('span'); s.className = 'sep'; s.textContent = '›'; crumbs.appendChild(s); }
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = txt; b.style.setProperty('--c', color); b.onclick = fn; crumbs.appendChild(b);
+  };
+  add(topic.title, topic.color, () => go([]));
+  path.forEach((n, i) => add(n.title, lineColor(i), () => go(path.slice(0, i + 1))));
 }
-const tex = glowTex(), picks = [], labels = [], fade = [];
-const reg = (m, id) => { m.transparent = true; fade.push({ m, id, base: m.opacity }); return m; };
 
-const legend = $('#legend');
-LINES.forEach(L => {
-  const p = route(L, Ad, Yl, OFF, .9, Ad(-12));
-  p.push([L.status === 'ended' ? Ad(lastOf(L).d) + .5 : Ad(TODAY + 16), p[p.length - 1][1]]);
-  const curve = new THREE.CatmullRomCurve3(p.map(([a, x]) => new THREE.Vector3(x, a, 0)), false, 'centripetal');
-  const n = p.length * 20, col = new THREE.Color(L.color);
-  sc.add(new THREE.Mesh(new THREE.TubeGeometry(curve, n, .1, 8, false), reg(new THREE.MeshBasicMaterial({ color: col.clone().multiplyScalar(1.3) }), L.id)));
-  sc.add(new THREE.Mesh(new THREE.TubeGeometry(curve, n, .34, 8, false), reg(new THREE.MeshBasicMaterial({ color: col, opacity: .16, blending: THREE.AdditiveBlending, depthWrite: false }), L.id)));
-  const b = document.createElement('button'); b.type = 'button'; b.style.setProperty('--c', L.color); b.textContent = L.name;
-  b.onclick = () => selectStation(lastOf(L), L.id); b.dataset.l = L.id; legend.appendChild(b);
-});
-const sph = new THREE.SphereGeometry(.26, 16, 12), white = {};
-LINES.forEach(L => white[L.id] = reg(new THREE.MeshBasicMaterial({ color: 0xffffff }), L.id));
-const mkLabel = (html, cls) => { const d = document.createElement('div'); d.className = 'lb ' + (cls || ''); d.innerHTML = html; box.appendChild(d); return d; };
+/* ---------- detail card ---------- */
+function renderCard() {
+  const n = path[path.length - 1] || topic, isTopic = n === topic;
+  const kids = n.kids || [];
+  const when = isTopic ? [topic.place, 'since ' + shortDate(kids[0]?.date), topic.status].filter(Boolean).join(' · ')
+    : fmtDate(n.date) + (n.end ? ' – ' + fmtDate(n.end) : '');
+  let h = `<button type="button" class="x" aria-label="Hide details">×</button>
+    <span class="kind" style="--k:${isTopic ? topic.color : KIND[n.kind] || '#555'}">${esc(isTopic ? 'Big picture' : n.kind)}</span>
+    <p class="when">${esc(when)}</p><h2>${esc(n.title)}</h2>`;
+  if (isTopic && topic.question) h += `<p><b>${esc(topic.question)}</b></p>`;
+  h += `<p>${esc(n.summary)}</p>`;
+  if (n.why) h += `<h3>Why it matters</h3><p>${esc(n.why)}</p>`;
+  if (n.who && n.who.length) h += `<h3>Who's involved</h3><ul class="who">${n.who.map(w => `<li><b>${esc(w.name)}</b><span>${esc(w.role)}</span></li>`).join('')}</ul>`;
+  if (kids.length) {
+    h += `<h3>${isTopic ? 'Reasons on this line' : 'Breaks down into'} (${kids.length})</h3><div class="kids">${kids.map(k =>
+      `<button type="button" data-id="${esc(k.id)}"><small>${esc(shortDate(k.date))}</small><span>${esc(k.title)}${k.kids.length ? ` <b>›</b>` : ''}</span></button>`).join('')}</div>`;
+  } else if (!isTopic) h += `<h3>End of the line</h3><p class="tip">Nothing left to break down. The square stations on the map are its sources.</p>`;
+  const srcs = n.sources || [];
+  if (srcs.length) h += `<h3>Sources (${srcs.length})</h3><ul class="srcs">${srcs.map(s => {
+    const u = safeUrl(s.url);
+    return `<li><a ${u ? `href="${esc(u)}" target="_blank" rel="noopener"` : ''}><span class="o">${esc(s.outlet)}${s.date ? ' · ' + esc(fmtDate(s.date)) : ''}</span><b>${esc(s.title)}</b></a></li>`;
+  }).join('')}</ul>`;
+  if (!isTopic) h += `<button type="button" class="up">← Back to ${esc(n.parent === topic ? topic.title : n.parent.title)}</button>`;
+  card.innerHTML = h;
+  card.scrollTop = 0;
+  card.querySelectorAll('.kids button').forEach(b => b.onclick = () => pick(byId.get(b.dataset.id)));
+  card.querySelector('.x').onclick = () => { cardOpen = false; card.classList.remove('open'); };
+  const up = card.querySelector('.up'); if (up) up.onclick = () => go(path.slice(0, -1));
+  card.classList.toggle('open', cardOpen);
+}
 
-EV.forEach(e => {
-  const ps = e.lines.map(id => new THREE.Vector3(posOf(byId(id), e, Yl, OFF), Ad(e.d), 0));
-  ps.forEach((p, k) => {
-    const id = e.lines[k], m = new THREE.Mesh(sph, white[id]);
-    m.position.copy(p); m.userData = { e, l: id }; sc.add(m); picks.push(m);
-    const sp = new THREE.Sprite(reg(new THREE.SpriteMaterial({ map: tex, color: byId(id).color, blending: THREE.AdditiveBlending, depthWrite: false }), id));
-    sp.scale.set(2, 2, 1); sp.position.copy(p); sc.add(sp);
-  });
-  if (ps.length > 1) {
-    const c = new THREE.Mesh(new THREE.BoxGeometry(ps[0].distanceTo(ps[ps.length - 1]) + .5, .46, .16), reg(new THREE.MeshBasicMaterial({ color: 0xffffff }), null));
-    c.position.copy(ps[0]).add(ps[ps.length - 1]).multiplyScalar(.5); sc.add(c);
+/* ---------- navigation ---------- */
+function chainTo(n) { const c = []; for (let x = n; x && x !== topic; x = x.parent) c.unshift(x); return c; }
+function pick(n) {
+  if (!n) return;
+  const i = path.indexOf(n);
+  if (i >= 0 && i === path.length - 1) go(path.slice(0, -1));   // tapping the open station closes it
+  else if (i >= 0) go(path.slice(0, i + 1));                // tapping one further back collapses to it
+  else { fresh = n; go(chainTo(n)); }
+}
+function go(p, { quiet } = {}) {
+  path = p; cardOpen = path.length > 0;
+  render();
+  focus(path[path.length - 1] || null, quiet);
+  const h = '#' + [topic.id, ...path.map(n => n.id)].join('/');
+  if (location.hash !== h) history.replaceState(null, '', h);
+}
+
+/* ---------- camera ---------- */
+let cam = { x: 0, y: 0, s: 1 }, goal = null;
+function view() {
+  const W = map.clientWidth, H = map.clientHeight, narrow = W <= 760;
+  const cw = narrow ? 0 : 380 + 24;
+  const bottom = narrow && cardOpen ? H * .46 + 16 : 0;
+  return { l: 16, t: 52, r: W - cw - 16, b: H - bottom - 16, narrow };
+}
+function apply() { world.style.transform = `translate(${cam.x}px,${cam.y}px) scale(${cam.s})`; }
+function boxOf(owner) {
+  const ln = LAY.lines.find(l => l.owner === owner); if (!ln) return null;
+  const P = ln.P, last = ln.stops.length ? ln.stops[ln.stops.length - 1] : P;
+  return ln.vert ? { x0: P.x - 214, y0: last.y - 60, x1: P.x + 40, y1: P.y + 40, anchor: 'bottom' }
+    : { x0: P.x - 30, y0: P.y - 40, x1: last.x + 100, y1: P.y + 96, anchor: 'left' };
+}
+function focus(n, instant) {
+  const v = view(), vw = v.r - v.l, vh = v.b - v.t;
+  let s, x, y;
+  if (!n) {   // the main line: show its most recent stations under Today
+    s = v.narrow ? .8 : 1;
+    const top = -(topic.kids.length - 1) * GT - 70;
+    x = v.l + 250 * s; y = v.t + 50 - top * s;
+  } else {
+    const b = boxOf(n), bw = b.x1 - b.x0, bh = b.y1 - b.y0;
+    s = clamp(Math.min(vw / bw, vh / bh), v.narrow ? .78 : .7, 1.1);
+    x = v.l + (vw - bw * s) / 2 - b.x0 * s; y = v.t + (vh - bh * s) / 2 - b.y0 * s;
+    if (bw * s > vw) x = v.l + 10 - b.x0 * s;        // too wide: keep the start of the branch in view
+    if (bh * s > vh) y = v.b - 10 - b.y1 * s;        // too tall: keep its foot in view
   }
-  const at = ps.reduce((a, b) => b.x > a.x ? b : a).clone();
-  labels.push({ p: at, el: mkLabel(`<i>${esc(fmt(e.d))}</i>${esc(e.title)}`, 'st'), e });
-});
-for (let d = 0, step = TODAY <= 21 ? 1 : 7; d <= TODAY; d += step) labels.push({ p: new THREE.Vector3(Yl(-1.3), Ad(d), 0), el: mkLabel(esc(fmt(d)), 'dt'), fixed: true });
-const x0 = Yl(-1.2), x1 = Yl(LINES.length + .2);
-const bar = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, .07, .07), new THREE.MeshBasicMaterial({ color: 0xf5c400 }));
-bar.position.set((x0 + x1) / 2, Ad(TODAY) + 1.33, 0); sc.add(bar);
-labels.push({ p: new THREE.Vector3(x0, Ad(TODAY) + 1.33, 0), el: mkLabel('Today · ' + esc(fmt(TODAY)), 'now'), fixed: true });
-
-/* ---------- branch line ---------- */
-let br = null, bp = 0;
-function stopsFor(e, l) {
-  const s = (e.branch || []).map(b => ({ ...b }));
-  e.lines.filter(x => x !== l).forEach(x => s.push({ time: 'Interchange', title: 'Change for ' + byId(x).name, summary: '', sources: [], change: x }));
-  return s;
+  goal = { x, y, s };
+  if (instant || reduce) { cam = { ...goal }; goal = null; apply(); }
 }
-function closeBranch() {
-  closeSpur(true);
-  if (!br) return;
-  sc.remove(br.g); br.meshes.forEach(m => { const i = picks.indexOf(m); if (i >= 0) picks.splice(i, 1); });
-  br.labels.forEach(x => x.el.remove()); br = null; back.hidden = true;
-}
-function openBranch(e, l) {
-  closeBranch();
-  const L = byId(l), col = new THREE.Color(L.color), stops = stopsFor(e, l), GAP = 3.6, len = GAP * stops.length + 1.4;
-  const g = new THREE.Group(); g.position.set(posOf(L, e, Yl, OFF), Ad(e.d), 0);
-  const tube = new THREE.Mesh(new THREE.CylinderGeometry(.1, .1, 1, 10), new THREE.MeshBasicMaterial({ color: col.clone().multiplyScalar(1.3) }));
-  const glow = new THREE.Mesh(new THREE.CylinderGeometry(.34, .34, 1, 10), new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: .18, blending: THREE.AdditiveBlending, depthWrite: false }));
-  [tube, glow].forEach(m => { m.rotation.z = Math.PI / 2; g.add(m); });
-  const meshes = [], labs = [];
-  stops.forEach((s, k) => {
-    const x = GAP * (k + 1), m = new THREE.Mesh(sph, new THREE.MeshBasicMaterial({ color: 0xffffff }));
-    m.position.x = x; m.userData = { stop: k }; m.visible = false; g.add(m); meshes.push(m); picks.push(m);
-    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, color: s.change ? byId(s.change).color : L.color, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
-    sp.scale.set(1.7, 1.7, 1); m.add(sp);
-    labs.push({ x, el: mkLabel(`<i>${esc(s.time)}</i>${esc(s.title)}`, 'sb') });
-  });
-  const cap = new THREE.Mesh(new THREE.BoxGeometry(.12, .7, .12), new THREE.MeshBasicMaterial({ color: col }));
-  cap.position.x = len; cap.visible = false; g.add(cap);
-  sc.add(g);
-  br = { g, tube, glow, cap, meshes, labels: labs, stops, len, e, l, on: -1 }; bp = reduce ? 1 : 0; back.hidden = false;
-  cam.tgt = e.d; focusX = g.position.x + len * .42;
-}
-
-/* ---------- event card ---------- */
-let cur = null, curL = null;
-function fillCard(e, l) {
-  const cl = $('#cl'); cl.textContent = '';
-  e.lines.forEach(id => { const s = document.createElement('span'); s.style.setProperty('--c', byId(id).color); s.textContent = byId(id).name; cl.appendChild(s); });
-  $('#cd').textContent = dateOf(e.d).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' }) + (e.lines.length > 1 ? ' · interchange' : '');
-  $('#ct').textContent = e.title; $('#cs').textContent = e.summary;
-  const st = byId(l).st, k = st.indexOf(e); $('#cp').disabled = k <= 0; $('#cn').disabled = k >= st.length - 1;
-}
-function selectStation(e, l) {
-  cur = e; curL = l; fillCard(e, l); card.classList.add('open'); openBranch(e, l);
-  legend.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === l));
-}
-function clearSelection() {
-  cur = curL = null; card.classList.remove('open'); closeBranch(); focusX = 0;
-  legend.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', false));
-}
-const step = n => { if (!cur) return; const st = byId(curL).st, k = st.indexOf(cur) + n; if (st[k]) selectStation(st[k], curL); };
-$('#cp').onclick = () => step(-1); $('#cn').onclick = () => step(1);
-$('#cx').onclick = () => card.classList.remove('open');
-back.onclick = clearSelection;
-addEventListener('keydown', ev => { if (ev.key === 'Escape') { if (spur) closeSpur(); else if (cur) clearSelection(); } });
-
-/* ---------- spur: a stop's sources as stations on a short line ---------- */
-let spur = null; // {k, p, dir, next}
-function openSpur(k) {
-  if (!br || !br.stops[k]) return;
-  const s = br.stops[k];
-  if (s.change) { selectStation(br.e, s.change); return; }
-  if (spur && spur.p > 0) { spur.dir = -1; spur.next = k; return; }
-  br.on = k; card.classList.remove('open');
-  const L = byId(br.l), srcs = s.sources || [];
-  spurEl.style.setProperty('--c', L.color);
-  spurEl.innerHTML = `<div class="sh"><b>${esc(s.title)}</b><span>${esc(/^[A-Z][a-z]{2} \d/.test(s.time) ? s.time : fmt(br.e.d) + ' · ' + s.time)} · ${srcs.length} source${srcs.length === 1 ? '' : 's'}</span><button type="button" class="x" aria-label="Close sources">×</button></div>` +
-    (srcs.length ? `<ol>${srcs.map(a => { const u = safeUrl(a.url); return `<li><a ${u ? `href="${esc(u)}" target="_blank" rel="noopener"` : 'href="#" data-none'}><span class="o">${esc(a.outlet)}<em>${esc(a.type || '')}</em></span><span class="h">${esc(a.title)}</span><span class="m">${esc(a.minutes ? a.minutes + ' min read' : '')}</span></a></li>`; }).join('')}</ol>` : '<p class="empty">No sources yet.</p>');
-  spurEl.querySelector('.x').onclick = () => closeSpur();
-  spurEl.querySelectorAll('[data-none]').forEach(a => a.onclick = ev => ev.preventDefault());
-  spurEl.hidden = false;
-  spur = { k, p: reduce ? 1 : 0, dir: 1, next: null };
-}
-function closeSpur(now) {
-  if (!spur) return;
-  if (now || reduce) { spur = null; spurEl.hidden = true; lead.setAttribute('d', ''); dots.innerHTML = ''; if (br) br.on = -1; return; }
-  spur.dir = -1; spur.next = null;
-}
-const wv = new THREE.Vector3();
-function drawSpur(W, H, dt) {
-  if (!spur || !br) return;
-  spur.p = clamp(spur.p + dt / (spur.dir > 0 ? 1100 : 380) * spur.dir, 0, 1);
-  if (spur.p === 0 && spur.dir < 0) {
-    const nx = spur.next; spur = null; spurEl.hidden = true; lead.setAttribute('d', ''); dots.innerHTML = ''; br.on = -1;
-    if (nx != null) openSpur(nx); return;
+function tick() {
+  if (goal) {
+    const k = .14;
+    cam.x += (goal.x - cam.x) * k; cam.y += (goal.y - cam.y) * k; cam.s += (goal.s - cam.s) * k;
+    if (Math.abs(goal.x - cam.x) + Math.abs(goal.y - cam.y) + Math.abs(goal.s - cam.s) * 100 < .3) { cam = { ...goal }; goal = null; }
+    apply();
   }
-  wv.set(br.labels[spur.k].x, 0, 0); br.g.localToWorld(wv); wv.project(cam);
-  const nx = (wv.x + 1) / 2 * W, ny = (1 - wv.y) / 2 * H, pw = spurEl.offsetWidth, ph = spurEl.offsetHeight;
-  const x = clamp(nx - 16, 8, W - pw - 8), sx = x + 16;
-  let y = ny - 34 - ph; const up = y >= 8; if (!up) y = Math.min(H - ph - 8, ny + 34);
-  const items = [...spurEl.querySelectorAll('li')];
-  const cs = items.map(li => y + li.offsetTop + li.offsetHeight / 2);
-  const ends = cs.length ? cs : [up ? y + ph - 20 : y + 20];
-  const near = up ? Math.max(...ends) : Math.min(...ends), far = up ? Math.min(...ends) : Math.max(...ends);
-  // path: up from the stop, 45-degree jog over to the spur, then straight along the sources
-  const dx = sx - nx, run = Math.max(0, Math.abs(near - ny) - Math.abs(dx)), sg = Math.sign(near - ny) || -1;
-  const P = [[nx, ny], [nx, ny + sg * run], [sx, near], [sx, far + (up ? -14 : 14)]];
-  let total = 0; const acc = [0];
-  for (let i = 1; i < P.length; i++) { total += Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]); acc.push(total); }
-  const lp = clamp(spur.p / .8, 0, 1), pl = (lp < .5 ? 4 * lp ** 3 : 1 - Math.pow(-2 * lp + 2, 3) / 2) * total;
-  lead.setAttribute('d', 'M' + P.map(q => q.join(' ')).join('L'));
-  lead.setAttribute('stroke', byId(br.l).color); lead.setAttribute('stroke-width', 6);
-  lead.setAttribute('stroke-dasharray', total + ' ' + total); lead.setAttribute('stroke-dashoffset', total - pl);
-  const base = acc[2];
-  let svg = '';
-  cs.forEach((c, i) => {
-    const at = base + Math.abs(c - near), loc = clamp((pl - at + 20) / 34, 0, 1);
-    const r = 6 * (loc > 0 ? easeBack(loc) : 0);
-    if (r > 0) svg += `<circle cx="${sx}" cy="${c}" r="${r.toFixed(2)}" fill="#fff" stroke="${byId(br.l).color}" stroke-width="3"/>`;
-    const li = items[i]; li.style.opacity = loc; li.style.transform = `translateX(${(1 - easeOut(loc)) * -12}px)`;
-  });
-  dots.innerHTML = svg;
-  const hp = clamp(spur.p * 2.5, 0, 1);
-  spurEl.style.opacity = hp;
-  spurEl.style.transform = `translate(${x}px,${y + (1 - easeOut(hp)) * (up ? 10 : -10)}px)`;
+  requestAnimationFrame(tick);
 }
-
-/* ---------- labels ---------- */
-function place(el, pos, W, H) {
-  wv.copy(pos).project(cam);
-  if (wv.z > 1 || wv.z < -1 || wv.x < -1.3 || wv.x > 1.3) { el.style.display = 'none'; return false; }
-  el.style.display = ''; el.style.transform = `translate(${(wv.x + 1) / 2 * W}px,${(1 - wv.y) / 2 * H}px)`; return true;
+function zoomAt(f, px, py) {
+  const s = clamp(cam.s * f, .3, 2.2); f = s / cam.s;
+  cam.x = px - (px - cam.x) * f; cam.y = py - (py - cam.y) * f; cam.s = s; goal = null; apply();
 }
 
 /* ---------- input ---------- */
-const reduceStart = TODAY - (reduce ? 6 : 24) * .95 / K;
-let t = reduceStart, focusX = 0, cx = 0, cz = 17, mx = 0, W = 1, H = 1;
-cam.tgt = TODAY - 6 * .95 / K;
-const setT = v => cam.tgt = clamp(v, -4, TODAY + 2);
-ren.domElement.addEventListener('wheel', ev => { ev.preventDefault(); setT(cam.tgt - ev.deltaY * .015); }, { passive: false });
-let drag = null, down = null;
-const ray = new THREE.Raycaster(), mv = new THREE.Vector2();
-const hit = ev => { const r = ren.domElement.getBoundingClientRect(); mv.set((ev.clientX - r.left) / r.width * 2 - 1, -(ev.clientY - r.top) / r.height * 2 + 1); ray.setFromCamera(mv, cam); return ray.intersectObjects(picks, false)[0]; };
-ren.domElement.addEventListener('pointerdown', ev => { drag = [ev.clientY, cam.tgt]; down = [ev.clientX, ev.clientY]; ren.domElement.setPointerCapture(ev.pointerId); });
-ren.domElement.addEventListener('pointermove', ev => {
-  mx = ev.offsetX / ren.domElement.clientWidth - .5;
-  if (drag) setT(drag[1] + (ev.clientY - drag[0]) * .05);
-  else ren.domElement.style.cursor = hit(ev) ? 'pointer' : 'grab';
+let drag = null, moved = false;
+const pts = new Map();
+map.addEventListener('pointerdown', ev => {
+  if (ev.target.closest('.card,.crumbs,.zoom,.pick')) return;
+  pts.set(ev.pointerId, [ev.clientX, ev.clientY]);
+  drag = { x: ev.clientX, y: ev.clientY, cx: cam.x, cy: cam.y, d: null }; moved = false; goal = null;
+  if (pts.size === 2) { const [a, b] = [...pts.values()]; drag.d = Math.hypot(a[0] - b[0], a[1] - b[1]); drag.s = cam.s; }
 });
-ren.domElement.addEventListener('pointerup', ev => {
-  drag = null;
-  if (down && Math.hypot(ev.clientX - down[0], ev.clientY - down[1]) < 6) {
-    const h = hit(ev);
-    if (h) { const u = h.object.userData; if (u.stop != null) openSpur(u.stop); else selectStation(u.e, u.l); }
-    else if (spur) closeSpur();
+map.addEventListener('pointermove', ev => {
+  if (!drag || !pts.has(ev.pointerId)) return;
+  pts.set(ev.pointerId, [ev.clientX, ev.clientY]);
+  if (pts.size === 2 && drag.d) {           // pinch to zoom
+    const [a, b] = [...pts.values()], r = map.getBoundingClientRect();
+    zoomAt(drag.s * Math.hypot(a[0] - b[0], a[1] - b[1]) / drag.d / cam.s, (a[0] + b[0]) / 2 - r.left, (a[1] + b[1]) / 2 - r.top);
+    moved = true; return;
   }
-  down = null;
+  const dx = ev.clientX - drag.x, dy = ev.clientY - drag.y;
+  if (!moved && Math.hypot(dx, dy) < 6) return;
+  if (!moved) { moved = true; map.setPointerCapture(ev.pointerId); map.classList.add('drag'); }
+  cam.x = drag.cx + dx; cam.y = drag.cy + dy; apply();
 });
-function resize() {
-  W = map.clientWidth; H = map.clientHeight;
-  ren.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix();
-}
-new ResizeObserver(resize).observe(map); resize();
+const up = ev => { pts.delete(ev.pointerId); if (!pts.size) { drag = null; map.classList.remove('drag'); } };
+map.addEventListener('pointerup', up); map.addEventListener('pointercancel', up);
+map.addEventListener('click', ev => {
+  if (moved) { ev.preventDefault(); ev.stopPropagation(); moved = false; return; }
+  const t = ev.target.closest('[data-id],[data-url]');
+  if (!t || !t.closest('.world')) return;
+  if (t.dataset.url !== undefined && t.tagName === 'g') { if (t.dataset.url) open(t.dataset.url, '_blank', 'noopener'); return; }
+  if (t.dataset.id) pick(byId.get(t.dataset.id));
+}, true);
+map.addEventListener('wheel', ev => {
+  if (ev.target.closest('.card')) return;
+  ev.preventDefault(); goal = null;
+  const r = map.getBoundingClientRect();
+  if (ev.ctrlKey || ev.metaKey) zoomAt(Math.exp(-ev.deltaY * .01), ev.clientX - r.left, ev.clientY - r.top);
+  else { cam.x -= ev.shiftKey ? ev.deltaY : ev.deltaX; cam.y -= ev.shiftKey ? 0 : ev.deltaY; apply(); }
+}, { passive: false });
+rails.addEventListener('keydown', ev => {
+  const g = ev.target.closest('.st'); if (!g || (ev.key !== 'Enter' && ev.key !== ' ')) return;
+  ev.preventDefault();
+  if (g.dataset.url) open(g.dataset.url, '_blank', 'noopener'); else if (g.dataset.id) pick(byId.get(g.dataset.id));
+});
+addEventListener('keydown', ev => { if (ev.key === 'Escape' && path.length) go(path.slice(0, -1)); });
+const centre = () => { const v = view(); return [(v.l + v.r) / 2, (v.t + v.b) / 2]; };
+$('#zin').onclick = () => zoomAt(1.25, ...centre());
+$('#zout').onclick = () => zoomAt(.8, ...centre());
+$('#zfit').onclick = () => focus(path[path.length - 1] || null);
+new ResizeObserver(() => topic && LAY && focus(path[path.length - 1] || null, true)).observe(map);
 
-/* ---------- frame ---------- */
-let last = performance.now();
-function frame(now) {
-  const dt = Math.min(64, now - last); last = now;
-  t += (cam.tgt - t) * (reduce ? 1 : .06); cx += (focusX - cx) * .07;
-  // pull back far enough that an open branch fits the screen width
-  const span = br ? br.len + 5 : LINES.length * SPACING + 5;
-  const need = span / (2 * Math.tan(THREE.MathUtils.degToRad(25)) * cam.aspect);
-  cz += (clamp(need, 17, 44) - cz) * .07;
-  sc.fog.near = cz + 3; sc.fog.far = cz + 33; // keep the fog behind the map when pulled back on narrow screens
-  const y = Ad(t), selL = br && br.l;
-  cam.position.set(cx + mx * 1.6, y - 6.5, cz); cam.lookAt(cx, y + 1, 0);
-  for (const f of fade) { const goal = !selL || f.id === selL ? f.base : f.base * .07; f.m.opacity += (goal - f.m.opacity) * .12; }
-  if (br) {
-    bp += (1 - bp) * .07; if (bp > .999) bp = 1;
-    const len = br.len * bp;
-    br.g.rotation.y = (1 - bp) * 1.45;
-    [br.tube, br.glow].forEach(m => { m.scale.y = Math.max(.001, len); m.position.x = len / 2; });
-    br.meshes.forEach((m, k) => { m.visible = br.labels[k].x <= len + .01; m.scale.setScalar(k === br.on ? 1.45 : 1); });
-    br.cap.visible = bp > .98;
-    br.labels.forEach((b, k) => {
-      wv.set(b.x, 0, 0); br.g.localToWorld(wv);
-      if (!place(b.el, wv, W, H)) return;
-      b.el.style.visibility = br.meshes[k].visible ? 'visible' : 'hidden'; b.el.classList.toggle('on', k === br.on);
-    });
-  }
-  ren.render(sc, cam);
-  drawSpur(W, H, dt);
-  // station labels wrap to the width of one lane so neighbours don't overlap
-  wv.set(Yl(0), y + 1, 0).project(cam); const lx = wv.x; wv.set(Yl(1), y + 1, 0).project(cam);
-  const lane = (wv.x - lx) / 2 * W; box.style.setProperty('--lw', Math.max(90, lane - 22) + 'px');
-  // on a narrow screen lanes are too close for titles: show them only for the selected line
-  const narrow = lane < 100;
-  for (const L of labels) {
-    if (!place(L.el, L.p, W, H)) continue;
-    let op = L.fixed ? 1 : clamp((13 - Math.abs(L.p.y - (y + 1))) / 4, 0, 1);
-    if (L.e && selL && (!L.e.lines.includes(selL) || L.e === br.e)) op = 0;
-    if (L.e && narrow && !selL) op = 0;
-    L.el.style.opacity = op; L.el.style.visibility = op ? 'visible' : 'hidden';
-  }
-  requestAnimationFrame(frame);
+/* ---------- start: #topic/node/node... opens that path ---------- */
+async function fromHash() {
+  const [tid, ...ids] = decodeURIComponent(location.hash.slice(1)).split('/').filter(Boolean);
+  if (!topic || (tid && tid !== topic.id)) await loadTopic(tid || index.topics[0].id);
+  const last = ids.length ? byId.get(ids[ids.length - 1]) : null;
+  go(last ? chainTo(last) : [], { quiet: true });
+  focus(path[path.length - 1] || null, true);
 }
-requestAnimationFrame(frame);
+addEventListener('hashchange', fromHash);
+await fromHash();
+$('#loading').hidden = true;
+requestAnimationFrame(tick);

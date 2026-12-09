@@ -4,34 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Whotomadat</title>
-<meta name="description" content="The news, drawn as a metro map.">
+<meta name="description" content="Why things happen, drawn as a metro map.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
 <link rel="stylesheet" href="css/style.css">
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
 </head>
 <body>
 <header class="top">
   <a class="brand" href="./"><span class="mk" aria-hidden="true"></span>Whotomadat</a>
-  <p class="tag">The news, drawn as a metro map.</p>
+  <label class="pick"><span class="sr">Topic</span><select id="topic"></select></label>
   <p class="asof" id="asof"></p>
 </header>
 <main class="map" id="map">
-  <div class="lbls" aria-hidden="true"></div>
-  <svg class="lead" aria-hidden="true"><path fill="none" stroke-linecap="round" stroke-linejoin="round"/><g></g></svg>
-  <section id="spur" class="spur" hidden aria-live="polite"></section>
-  <aside id="card" class="card" aria-live="polite">
-    <button type="button" class="x" id="cx" aria-label="Close">×</button>
-    <div class="chips" id="cl"></div>
-    <p class="when" id="cd"></p>
-    <h2 id="ct"></h2>
-    <p id="cs"></p>
-    <p class="tip">Tap a stop on the branch line to see its sources.</p>
-    <div class="nav"><button type="button" id="cp">← Earlier</button><button type="button" id="cn">Later →</button></div>
-  </aside>
-  <nav class="legend" id="legend" aria-label="Stories"></nav>
-  <button type="button" id="back" class="back" hidden>← All lines</button>
-  <p class="hint" id="hint">Scroll or drag to move through time. Tap a station.</p>
+  <div class="world" id="world">
+    <svg class="rails" id="rails" aria-hidden="true"></svg>
+    <div class="lbls" id="lbls"></div>
+  </div>
+  <nav class="crumbs" id="crumbs" aria-label="Where you are"></nav>
+  <div class="zoom" role="group" aria-label="Zoom">
+    <button type="button" id="zin" aria-label="Zoom in">+</button>
+    <button type="button" id="zout" aria-label="Zoom out">−</button>
+    <button type="button" id="zfit" aria-label="Show the whole open path">⤢</button>
+  </div>
+  <aside class="card" id="card" aria-live="polite"></aside>
+  <p class="hint" id="hint">Drag or scroll to move. Tap a station to see why.</p>
   <p class="loading" id="loading">Loading the map…</p>
 </main>
 <noscript><p class="loading">Whotomadat needs JavaScript to draw the map.</p></noscript>

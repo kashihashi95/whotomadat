@@ -1,52 +1,63 @@
 # Whotomadat
 
-The news, drawn as a metro map.
+Why things happen, drawn as a metro map.
 
-- Each **story** is a metro line running up the screen, with today at the top.
-- Each **event** is a station. Stories that meet share an interchange.
-- Tap a station: the other lines fade and a **branch line** swings out with that event's own timeline.
-- Tap a branch stop: a **spur** grows out of it, listing the source articles for that stop.
+- A **topic** (a big-picture issue such as *High inflation*) is the main line, running up the screen with today at the top.
+- Each **station** on it is one reason the issue exists, in time order.
+- Tap a station: its own line grows out at a right angle with the parts of that reason as stations, also in time order. Lines alternate across, up, across, up, so an open path never crosses itself.
+- Keep tapping. There is no depth limit: a reason keeps branching until there is nothing left to break down. The last line is the reason's **sources** (square stations that open the article).
+- The card on the right says what happened, why it matters, **who's involved** and the sources for whatever is open. The breadcrumb at the top jumps back to any level, and the address bar keeps the open path (`#high-inflation/tariffs-on-imports/...`) so it can be shared.
 
-`data/events.json` holds real news from the week of Nov 29 – Dec 5, 2026, built by `tools/week_2026_12_05.py` (edit the script and re-run it to change the data). `tools/make_sample.py` still makes the old invented sample data.
+Drag or scroll to move, ctrl/⌘ + scroll or pinch to zoom, Esc to close the last line.
 
 ## Run it
 
-It's a static site with no build step. Serve the folder over http (opening the file directly won't load the data):
+Static site, no build step and no libraries. Serve the folder over http (opening the file directly won't load the data):
 
 ```
 python -m http.server 8000
-# or: npx serve .
 ```
 
-Then open http://localhost:8000. three.js loads from jsDelivr through the import map in `index.html`.
+Then open http://localhost:8000.
 
 ## Files
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | Page shell, import map for three.js |
+| `index.html` | Page shell |
 | `css/style.css` | All styling |
-| `js/app.js` | Scene, branch line, spur animation, input |
-| `data/events.json` | Stories, events, branch stops and sources |
-| `tools/week_2026_12_05.py` | Builds the real data for Nov 29 – Dec 5, 2026 |
-| `tools/make_sample.py` | Regenerates the old sample data |
+| `js/app.js` | Layout, drawing, camera, input, card |
+| `data/topics.json` | List of topics |
+| `data/topics/high-inflation.json` | The High inflation tree (generated) |
+| `tools/topic_high_inflation.py` | Builds that file: edit it and re-run to change the data |
 
-## Data format
+## Topic format
 
 ```jsonc
 {
-  "asOf": "2026-12-05",          // "today" on the map
-  "sample": false,               // true shows "sample data" in the header
-  "lines": [{ "id": "harbor", "name": "Harbor flood response", "color": "#e0352b", "status": "ongoing" }],
-  "events": [{
-    "id": "e011", "date": "2026-11-01", "lines": ["harbor"],   // 2+ lines = interchange
-    "title": "Seawall breach downtown", "summary": "…",
-    "branch": [{                                              // the event's own timeline
-      "time": "6:10 AM", "title": "First reports", "summary": "…",
-      "sources": [{ "outlet": "Metro Wire", "type": "Wire", "title": "…", "url": "https://…", "minutes": 4 }]
-    }]
-  }]
+  "id": "high-inflation", "title": "High inflation", "place": "United States",
+  "question": "Why have prices risen so fast since 2021?",
+  "summary": "…", "color": "#e0352b", "asOf": "2026-12-09", "status": "ongoing",
+  "sources": [ /* same shape as below */ ],
+  "children": [ /* nodes: the stations on the main line */ ]
 }
 ```
 
-Only `https://` source links are made clickable. `minutes` (read time) is optional. A branch stop's `time` can be a time of day or a date like `Dec 3`. Interchange events automatically get a "Change for …" stop that switches lines.
+A node, at any depth:
+
+```jsonc
+{
+  "id": "tariffs-on-imports",        // unique within the topic; used in the URL
+  "date": "2025-02-01",              // YYYY-MM-DD, YYYY-MM or YYYY; stations are sorted by it
+  "end": "2026-07-24",               // optional
+  "title": "Tariffs on imports",
+  "kind": "policy",                  // cause | policy | event | mechanism | response | effect | debate
+  "summary": "What happened.",
+  "why": "Why it pushed prices up.", // optional
+  "who": [{ "name": "Donald Trump", "role": "Ordered the tariffs" }],
+  "sources": [{ "outlet": "The White House", "title": "…", "url": "https://…", "date": "2025-02-01" }],
+  "children": [ /* more nodes, as deep as needed */ ]
+}
+```
+
+Every node needs at least one source. A node without `children` is a leaf: its line is its sources. Only `https://` links are clickable. To add a topic, write its file (a builder script like `tools/topic_high_inflation.py` is the easy way) and list it in `data/topics.json`.
